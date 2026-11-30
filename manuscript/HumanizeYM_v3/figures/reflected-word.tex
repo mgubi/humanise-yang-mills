@@ -1,0 +1,25 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \fill[MidnightBlue!5] (0,0) rectangle (3.5,2.2);
+  \draw[dashed] (0,-.16) -- (0,2.23) node[above] {$x^\mu=0$};
+  \draw[-{Stealth}] (-3.5,0) -- (3.75,0) node[right] {$x^\mu$};
+  \foreach \p/\q in {1/.65,2.65/1.55} {
+    \draw[densely dotted,black!55] (-\p,\q) -- (\p,\q);
+    \draw[MidnightBlue,thick,fill=white] (-\p,\q) circle (2.4pt);
+    \fill[MidnightBlue] (\p,\q) circle (2.4pt);
+  }
+  \node[above] at (1,.65) {$x_1$};
+  \node[above] at (2.65,1.55) {$x_2$};
+  \node[above] at (-1,.65) {$\theta_\mu x_1$};
+  \node[above] at (-2.65,1.55) {$\theta_\mu x_2$};
+  \node[below=4pt] at (-1.75,0) {$\theta_\mu w$};
+  \node[below=4pt] at (1.75,0) {$w$};
+\end{tikzpicture}
+\caption{The pairing $S(\theta_\mu w\,w)$ for a two-point word. Read the
+reflected word in the order $\theta_\mu x_2,\theta_\mu x_1$, followed by the
+original word at $x_1,x_2$. Reflection preserves the transverse coordinates
+shown vertically. Each reflected point carries its conjugated,
+reflection-transformed label.}
+\label{ch14:reflected-word}
+\end{figure}

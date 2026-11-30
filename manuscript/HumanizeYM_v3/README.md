@@ -34,3 +34,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build monograph.tex
 ```
 
 The most recently reviewed draft PDF is copied to `monograph.pdf`; build logs and rendered review images stay in `build/`. The current source covers all nineteen planned chapters, including the current-transfer and arbitrary-radius estimates. The illustrated PDF is 304 pages. Its linked list of figures is on page x. Pages i–ii state the main theorem and point to the proofs of its parts. Consult `PROGRESS.md` for the final review record and the scope of the claims.
+
+## Four-booklet reading edition
+
+The four PDFs in [booklets/](booklets/) cover Chapters 1–5 (lattice fields and Gaussian blocking), 6–9 (the nonlinear step), 10–13 (the continuum limits and local fields), and 14–19 (reconstruction, the trace law, and operator products). Each has a local contents, bibliography and subject index, plus the manuscript's notation index. Chapters and numbered results keep their monograph numbers. Keep the four PDFs together under their supplied filenames to follow links across booklets in a PDF reader that supports local file links.
+
+Run `python3 booklets/build.py` to rebuild the set with pdfLaTeX and BibTeX. The build reads the chapter sequence from `monograph.tex` and takes subject-index locators from `booklets/subjects.txt`.

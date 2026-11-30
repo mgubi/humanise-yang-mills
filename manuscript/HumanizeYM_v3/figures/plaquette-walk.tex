@@ -1,0 +1,25 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,walk/.style={-{Stealth[length=2.3mm]},
+    line width=1.1pt,MidnightBlue,shorten >=2.5pt,shorten <=2.5pt}]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (4.6,0);
+  \coordinate (c) at (4.6,2.3);
+  \coordinate (d) at (0,2.3);
+  \fill[MidnightBlue!5] (a) rectangle (c);
+  \draw[walk] (a) -- node[below] {$U(y,\mu)$} (b);
+  \draw[walk] (b) -- node[right] {$U(y+e_\mu,\nu)$} (c);
+  \draw[walk] (c) -- node[above] {$U(y+e_\nu,\mu)^{-1}$} (d);
+  \draw[walk] (d) -- node[left] {$U(y,\nu)^{-1}$} (a);
+  \foreach \p in {a,b,c,d} \fill (\p) circle (1.6pt);
+  \node[below left] at (a) {$y$};
+  \node[below right] at (b) {$y+e_\mu$};
+  \node[above right] at (c) {$y+e_\mu+e_\nu$};
+  \node[above left] at (d) {$y+e_\nu$};
+\end{tikzpicture}
+\caption{Plaquette holonomy in the $(\mu,\nu)$-plane. Start at $y$ and
+follow the arrows, multiplying the displayed factors from left to right
+in traversal order. The return along the top and left sides traverses
+those links backwards, giving the two inverses in \eqref{ch01:plaquette}.}
+\label{ch01:plaquette-walk}
+\end{figure}

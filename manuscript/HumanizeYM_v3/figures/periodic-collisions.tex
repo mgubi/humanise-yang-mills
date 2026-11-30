@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,x=1.55cm,y=1.04cm]
+  \draw[step=1,black!18] (-1,-1) grid (1,1);
+  \draw[-{Stealth}] (-1.32,0) -- (1.58,0) node[right] {$d^1/R_p$};
+  \draw[-{Stealth}] (0,-1.3) -- (0,1.45) node[above] {$d^2/R_p$};
+  \foreach \x in {-1,0,1}
+    \foreach \y in {-1,0,1}
+      \draw[MidnightBlue,fill=white,line width=1pt] (\x,\y) circle (2.6pt);
+  \foreach \t in {-1,1} {
+    \node[below left,inner sep=2pt] at (\t,0) {$\t$};
+    \node[above left,inner sep=2pt] at (0,\t) {$\t$};
+  }
+  \fill (1,0.5) circle (2.3pt) node[right=3pt] {$(1,\tfrac12)$};
+\end{tikzpicture}
+\caption{Periodic collisions for two insertions. Set $d=x_1-x_2$ and
+take the slice $d^3=d^4=0$. In units of $R_p$, the open circles are the
+excluded integer pairs. The filled point is allowed: the first coordinates
+agree modulo $R_p$, while the second coordinates differ by half a period.}
+\label{ch12:periodic-collisions}
+\end{figure}
