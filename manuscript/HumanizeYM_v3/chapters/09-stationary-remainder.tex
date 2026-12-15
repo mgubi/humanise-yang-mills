@@ -142,9 +142,13 @@ using the identity.
 
 Here is a verification using the geometry and the Hessian gap.
 By the estimate \eqref{ch05:nonlinear-tree} in the block axial gauge, a fine
-configuration lies in a fixed closed coordinate ball of the chart\mgubi{Issue 10: in which norm? existence/ takes the supremum ball and uses its convexity.}, the \emph{safe chart}, whenever its fine
-plaquettes and the deviations of the coarse links from the values of the averaging operation are below a fixed $\delta>0$.
-On that chart assume $D_y^2\phi\ge\gamma I/2$. Stationarity gives
+configuration lies in the \emph{safe chart}, a fixed closed ball in
+$\|y\|_\infty=\max_{e\notin F}|y_e|_{\gLie}$, whenever its fine
+plaquettes and the deviations of the coarse links from the values of
+the averaging operation are below a fixed $\delta>0$.\mgubi{Issue 10: in which norm? existence/ takes the supremum ball and uses its convexity.}\astra{Specified the link supremum norm and used convexity to integrate the Euclidean Hessian bound.}
+Assume $D_y^2\phi\ge\gamma I/2$ there in the Euclidean quadratic-form
+sense. The segment from $\rho(x)$ to $y$ stays in the supremum ball by
+convexity. Integrating the Hessian along this segment gives
 \[
  \phi(x,y)-\phi(x,\rho(x))
                       \ge\gamma|y-\rho(x)|^2/4.
@@ -260,11 +264,16 @@ stationary estimates. Interpolation on the microscopic neighborhoods
 in \eqref{ch09:exterior-bound} proves that every fixed jet of $E$
 is smaller than every inverse power of $z$.
 
-Let $a_c=\mathcal K$ be the coarse classical action and
-$d_c=\mathcal L+\alpha\mathcal Q$ the prescribed coarse quantum contribution:
-the inherited loop action of the coarse path action and its quadratic part
-multiplied by the coefficient $\alpha$ fixed by the matching, as in
-\eqref{ch09:early}.\mgubi{Identified from the Lean definition YM.\allowbreak Precision.\allowbreak draft ($\alpha$ times the quadratic term plus the loop term), existence/\allowbreak stationary-output-construction.\allowbreak tex and v2 D-section; no $\Delta$ and no constant per site. Open: Lean uses $\mathcal K$, $\mathcal L$, $\mathcal Q$ without event indicators, while v3 defines them with indicators; they coincide on the small-field ball.} Define
+For the Taylor calculation let $a_c$ be the analytic small-field
+expression of $\mathcal K$, and $d_c$ that of
+$\mathcal L+\alpha\mathcal Q$ in \eqref{ch09:early}. In these
+expressions every regularity indicator takes its small-field value
+one and the direct plaquette term takes its quadratic branch. They
+agree with the recorded actions wherever all coarse plaquettes meet
+the threshold. On the larger coordinate ball one uses these analytic
+expressions to estimate their jets. At a threshold boundary the
+seminorm uses the derivatives of the same local expression, as in
+\eqref{ch04:local-seminorm}.\mgubi{Identified from the Lean definition YM.\allowbreak Precision.\allowbreak draft ($\alpha$ times the quadratic term plus the loop term), existence/\allowbreak stationary-output-construction.\allowbreak tex and v2 D-section; no $\Delta$ and no constant per site. Open: Lean uses $\mathcal K$, $\mathcal L$, $\mathcal Q$ without event indicators, while v3 defines them with indicators; they coincide on the small-field ball.}\astra{Used the analytic small-field expressions in Taylor estimates and retained the indicators in the density identity.} Define
 \[
  C=a_c-\phi(\cdot,\rho),\qquad
  W=d_c-\psi(\cdot,\rho)-\tfrac12\log\det A.
@@ -288,8 +297,10 @@ For a function on the radius-$h$ ball write its scaled derivative
 bound through order $r$ as
 $\max_{0\le k\le r}h^k\sup\|D^kf\|$.
 Taylor's theorem, \eqref{ch09:even-gain}, and the two matching
-cancellations show that the left side of
-\eqref{ch09:pure-decomposition} minus its value at zero has this bound at most
+cancellations give the following bound for the centered analytic terms
+$L+\beta'C+W$ on the radius-$h$ ball. Adding $E-E(0)$ gives the same
+bound for the centered full expression at the tested reflected fields,
+where \eqref{ch09:exterior-bound} and its derivative estimates apply.
 \begin{equation}
  C_r(z)\bigl(\beta'^{-1}h+\beta'h^5+h^3\bigr)+z^{-K},
  \qquad C_r(z)=z^{o(1)},
@@ -300,10 +311,28 @@ finite-period error has been included in the last term.
 For $h=z^{-7/16}$ the three powers are respectively
 $z^{-23/16}$, $z^{-19/16}$ and $z^{-21/16}$.
 Their largest exponent is $-19/16<-23/20$.
-Original small-field logarithmic coordinates and the directions admitted by the activity
-seminorm \eqref{ch04:local-seminorm}, restricted to the cube $N_{\bar w}$ about the localization site and carried to the reflected periodic extension ($\bar w$ and the reflected extension are those of Section~\ref{ch09:local-density} below; the cube $N_r(x)$ is used there without a definition), are bounded by a polynomial in $B$ times
-$t_m$, which is $o(h)$.\mgubi{All directions of the seminorm are meant, not only the affine ones (v2, D-section). v2 adds that the reflected torus must admit the charts and derivative bounds used here, and says that this and the finite-period comparison on a common analytic strip ``remain under verification''; v3 does not prove it either.} They therefore obey the same estimate.
-This proves the auxiliary remainder needed for localization from
-the explicit stationary, matching and actual-sector inputs above.
-It does not require a formal expansion of an untruncated
-exponential of a cubic Gaussian polynomial.
+On the coarse cube $N_{\bar w}(x)$ every direction of \eqref{ch04:local-seminorm} has
+supremum norm at most $t_m(1+\bar w)^\varpi$. Reflection copies links
+or reverses them. At first order reversal changes a left tangent by a
+sign and an adjoint isometry. For higher orders, choose coordinate paths
+in the original cube, gauge each link by its two endpoint paths and then
+reflect. Differentiating these products of $O(\bar w)$ group elements
+and taking their logarithms on a fixed identity chart costs at most a
+polynomial in $\bar w$ at fixed order. Thus a mixed derivative using
+$k$ input directions costs at most $P_k(B)t_m^k$ in these coordinates.
+In the chain rule for an $h$-scaled derivative of order $l\le k$,
+$P_k(B)t_m^kh^{-l}=O(1)$, since $t_m=z^{-1/2+o(1)}$ and
+$h=z^{-7/16}$. This includes every direction of the seminorm.\mgubi{All directions of the seminorm are meant, not only the affine ones (v2, D-section). v2 adds that the reflected torus must admit the charts and derivative bounds used here, and says that this and the finite-period comparison on a common analytic strip ``remain under verification''; v3 does not prove it either.}\astra{Bounded all reflected test directions. Made the common chart and finite-period comparison explicit inputs.}
+
+This application requires a common stationary chart and the stated
+derivative bounds on each of the five reflected tori of
+Section~\ref{ch09:local-density}. It also requires the quadratic
+matching error for these same actions to be exponentially small in
+their periods. If the symbols are uniformly bounded on a common
+holomorphic momentum strip of width $\eta>0$, their Fourier coefficients
+decay exponentially. A period-$n$ mesh average retains only coefficients
+at multiples of $n$, so its error is $O(e^{-\eta' n})$ for $0<\eta'<\eta$. At fixed stage
+$n\gtrsim B\gtrsim(\log z)^2$, which absorbs the polynomial coordinate
+costs and gives the $z^{-K}$ term for every fixed $K$. The application
+of the chart bounds and the common-strip comparison to these auxiliary
+actions remains an input to Theorem~\ref{ch09:step-theorem}.

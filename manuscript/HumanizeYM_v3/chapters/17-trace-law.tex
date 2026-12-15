@@ -306,8 +306,9 @@ The required current transfer estimates for the same family of measures are
  b_i^p\operatorname{tr}(A_iB_i^Z)\to0
                        \quad(Z=L,X,\ p\in\NN).\notag
 \end{align}
-These bounds are stronger than smooth free comparison. The next section
-proves them using the bound \eqref{ch17:kernel-score} and the density identity \eqref{ch17:kernel-divergence} for the differentiated block kernel, and the low-moment
+These bounds are stronger than smooth free comparison. Under the
+local representation assumption stated in the next section
+(Assumption~\ref{ch17:local-score-input}), they follow using the bound \eqref{ch17:kernel-score} and the density identity \eqref{ch17:kernel-divergence} for the differentiated block kernel, and the low-moment
 estimate of Proposition~\ref{ch17:spatial-moments}.
 
 \input{chapters/17-marked-trace-rates}
@@ -317,7 +318,8 @@ estimate of Proposition~\ref{ch17:spatial-moments}.
 
 \begin{proposition}[The trace coefficient]
 \label{ch17:coefficient}
-For the prescribed-radius comparison maps constructed above,
+Under Assumption~\ref{ch17:local-score-input}, for the prescribed-radius
+comparison maps constructed above,
 \[
           \beta_i r_i^4 U_{i,4}^{-1}\Theta
                        \longrightarrow-\kappa_G\mathcal O.
@@ -350,7 +352,8 @@ $e_{\rm tr}\beta_i r_i^4 1\to0$ by \eqref{ch17:running-radius}.
 
 \begin{theorem}[The all-radius trace law]
 \label{ch17:all-radii}
-The zero-mean trace in the fixed phase satisfies
+Under Assumption~\ref{ch17:local-score-input}, the zero-mean trace in the
+fixed phase satisfies
 \begin{equation}
  \lim_{r\downarrow0}r^8\log^2(1/r)G_\Theta(r)
               =\mathcal A_G:=\frac{3\dim_\RR\gLie}{\pi^4}>0.
@@ -457,4 +460,8 @@ such profile on any interval $(0,\delta)$.
 This excludes that specified finite mass-shell polynomial comparison.
 It does not exclude a generalized free field chosen to have the
 same positive measure $\rho_\Theta$, nor an infinite Wick expansion.
+Proposition~\ref{app:gaussian-example} in Appendix~\ref{app:generalized-free-field}
+gives an explicit generalized free
+scalar with the amplitude \eqref{ch17:trace-law} and shows how its Wick
+polynomials satisfy the joint existence statement.
 No mass gap follows from a short-distance trace law.

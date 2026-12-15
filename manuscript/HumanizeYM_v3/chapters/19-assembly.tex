@@ -4,8 +4,8 @@
 
 The preceding chapters distinguish finite algebraic identities, analytic
 estimates for the lattice transformation, and consequences for the
-continuum theory. This chapter states how they fit together. The construction and finite-order operator products use the estimates
-proved in the preceding chapters. The sharper trace asymptotic is
+continuum theory. This chapter states how they fit together. The construction and finite-order operator products require the
+finite-scale estimates specified below. The sharper trace asymptotic is
 separated below because it requires the additional current estimates
 of Chapter~\ref{ch17:trace}.
 
@@ -42,21 +42,22 @@ of a phase are later operations on the same continuum family.
 \section{Assembly of the construction}
 \label{ch19:theorem-section}
 
-The hypotheses used along the construction have now been given for
-one lattice family. Chapters~\ref{ch09:renormalization} and
-\ref{ch10:trajectory} give the block estimates and fixed-input
-convergence. Chapter~\ref{ch11:insertions} gives the comparisons with insertions,
-including restarted histories and arbitrary fixed numbers of insertions.
-Chapter~\ref{ch13:continuum} proves Proposition~\ref{ch13:bounded-singleton}, Corollary~\ref{ch13:bounded-word} and the
-local product estimates. The free comparison and annular estimates in
-Chapter~\ref{ch14:ward}, and the repeated estimate for a separating family in
-Chapter~\ref{ch15:phases}, use these same objects. Thus they are not
-additional assumptions in the following assembly statement.
+The one-step argument uses the fixed-forest expansion and its
+agreement on the auxiliary tori (Assumption~\ref{ch09:forest-assumption}),
+together with the reflected-chart and finite-period estimates in
+Theorem~\ref{ch09:step-theorem}. Comparison of different cutoffs uses
+the enlarged parameter domain of Assumption~\ref{ch10:wide-input}.
+With insertions one also needs coefficientwise locality and transport
+along the full history (Assumption~\ref{ch11:marked-forest}) and the
+corresponding local integral estimates after restarting
+(Assumption~\ref{ch11:restart-input}). These inputs concern the particular
+Wilson family being assembled. Their verification for that construction
+remains open in this exposition.
 
 \begin{theorem}[Assembly for the lattice family]
 \label{ch19:conditional}
-The chosen Wilson family has the following
-properties. For every prescribed increasing volume sequence there is
+Suppose the chosen Wilson family satisfies the construction inputs
+above. It then has the following properties. For every prescribed increasing volume sequence there is
 one subsequence along which the cutoff limits converge to a hierarchy $S$ of smooth separated Euclidean
 correlations and compatible finite-dimensional field spaces $F_d$.
 Their dimensions and orthogonal representations agree with those of
@@ -76,8 +77,9 @@ the finite-list senses specified in the preceding chapters.
 The common real stress tensor is symmetric and conserved, with its
 normalization fixed by local translation and rotation Ward identities.
 Its relativistic continuation gives the local charge law
-\eqref{ch16:charge-law}. The fixed OPE prescription of
-Section~\ref{ch18:prescription} gives the phase-uniform finite-order
+\eqref{ch16:charge-law}. Under the additional attachment bound through
+mergers in Assumption~\ref{ch18:grouped-attachment}, the OPE prescription
+of Section~\ref{ch18:prescription} gives the phase-uniform finite-order
 coefficient and remainder bounds \eqref{ch18:ope-bound}. Independently,
 the fixed subtraction prescription
 of Section~\ref{ch18:extension} extends all separated correlations to
@@ -115,7 +117,8 @@ family and the correlation limits along the chosen subsequence.
 
 \begin{corollary}[The trace law]
 \label{ch19:conditional-trace}
-In the phase $\xi_*$ of Section~\ref{ch15:selection}, let
+Assume also the local representation of the differentiated density in
+Assumption~\ref{ch17:local-score-input}. In the phase $\xi_*$ of Section~\ref{ch15:selection}, let
 $\Theta=\sum_aT_{aa}-S^{\xi_*}(\sum_aT_{aa})1$ be the centered trace and
 $G_\Theta(r)=S_2^{\xi_*}(\Theta,\Theta;re_4,0)$ its two-point function.
 Then
@@ -150,7 +153,11 @@ or a separate lattice realization of each character phase.
 The trace comparison excludes the finite class explicitly defined in
 Chapter~\ref{ch17:trace}. It does not rule out every generalized free
 field or every infinite Wick expansion on the basis of one two-point
-function. The OPE is an expansion to each fixed finite degree; no
+function. Appendix~\ref{app:generalized-free-field} states the original
+joint existence theorem (Theorem~\ref{app:joint-existence}) and realizes
+it with constant lattice insertions and a generalized free scalar in
+the selected phase (Proposition~\ref{app:gaussian-example}).
+The OPE is an expansion to each fixed finite degree; no
 infinite series convergence has been asserted. The contact extension
 has a specified subtraction convention and may have larger local order
 than an optimized prescription. Positivity at coincident points, contact Ward

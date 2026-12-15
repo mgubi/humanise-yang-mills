@@ -11,13 +11,16 @@ Let $G$ be a compact matrix group with simple nonabelian real Lie algebra
 $\gLie$. Fix a faithful unitary representation and its normalized trace
 inner product, a positive penalty parameter for the renormalization transformation,
 and a sufficiently large inverse coupling at the coarsest scale.
-There is a choice of lattice spacings tending to zero, admissible
+Subject to the construction hypotheses stated in Theorem~\ref{ch19:conditional},
+there is a choice of lattice spacings tending to zero, a sequence of
 periods in continuum units tending to infinity, bare Wilson couplings, and normalizations of
 local observables with the following properties.
 
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
-\item \textit{Continuum limit.} At each fixed admissible period\mgubi{Issue 10: ``admissible'' names both the chosen periods and the test functions supported in the box. Suggested: ``for every period of the chosen sequence, for test functions admissible at that period''.} the
-correlations converge along the full sequence of lattice spacings. From
+\item \textit{Continuum limit.} For each period of the chosen sequence, the correlations
+tested against separated functions supported inside its period box
+(Definition~\ref{ch01:separated-test}) converge along the full sequence
+of lattice spacings.\mgubi{Issue 10: ``admissible'' names both the chosen periods and the test functions supported in the box. Suggested: ``for every period of the chosen sequence, for test functions admissible at that period''.}\astra{Separated the choice of periods from the condition on the test functions.} From
 any increasing sequence of these periods one can extract a single
 subsequence along which the correlations of all orders converge to smooth
 functions at pairwise distinct points in $\RR^4$. The same subsequence
@@ -40,8 +43,9 @@ to scalar multiples. The weak commutant of the fields consists of scalars.
 
 \item \textit{Stress tensor and local products.} The phases share a real,
 symmetric, conserved stress tensor whose local charges generate translations
-and rotations through the Ward identities. Products of nearby fields admit
-an operator product expansion to each fixed finite order, with coefficient
+and rotations through the Ward identities. Under the attachment bound at
+mergers of Assumption~\ref{ch18:grouped-attachment}, products of nearby
+fields admit an operator product expansion to each fixed finite order, with coefficient
 and remainder bounds uniform in the phase. A fixed Taylor subtraction
 also extends the separated Euclidean correlations across coincident points
 as distributions of locally finite order.
@@ -92,7 +96,9 @@ coincident points is Theorem~\ref{ch18:extension-theorem}.
 Let $\Theta$ be the trace of the Euclidean stress tensor minus its
 expectation in the phase selected in Section~\ref{ch15:selection}, and
 let $G_\Theta(r)$ be its two-point function at separation $r>0$ in that
-phase. The additional estimates of Chapter~\ref{ch17:trace} give
+phase. With the local representation of the differentiated density in
+Assumption~\ref{ch17:local-score-input}, the estimates of
+Chapter~\ref{ch17:trace} give
 \[
  \lim_{r\downarrow0} r^8\log^2(1/r)\,G_\Theta(r)
      =\frac{3\dim_{\RR}\gLie}{\pi^4}.

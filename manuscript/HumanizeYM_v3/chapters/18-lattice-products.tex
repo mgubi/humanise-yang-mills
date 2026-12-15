@@ -66,6 +66,56 @@ The sign of the local difference has been retained throughout.
 
 \subsection{Grouping insertion points and retaining their supports}
 
+We first state the support bound needed by the rooted expansion.
+At a fixed scale let $v_{a,S}$ be the nonnegative coefficient majorant
+of a regular or large-field term with source set $S$ on its full read
+support $X_a$. Include the source weights, all prescribed derivative
+bounds and the large-field normalization in $v_{a,S}$. Write
+\[
+ I_i(s)=\sup_h\sum_{a,S:\,h\in S,\ |S|\ge2}
+                 e^{s c_{B_i}(X_a)}v_{a,S}.
+\]
+This is incidence at a specified insertion index. Suppose each such
+support contains the sites of its indices and their occupancy is at most
+$g_i$ per site. Then
+\begin{equation}
+ \sup_x\sum_{\substack{a,S:\,x\in X_a\\ |S|\ge2}}
+       e^{s c_{B_i}(X_a)}v_{a,S}
+ \le C g_i(1+B_i)^4 I_i(s+1).
+ \label{ch18:anchored-conversion}
+\end{equation}
+Indeed, assign each term to one of its indices at $y$. If $x\in X_a$,
+a connected cover gives $d_\infty(x,y)\le(2B_i+1)c_{B_i}(X_a)$.
+Spending one unit of support exponent and summing
+$e^{-d_\infty(x,y)/(2B_i+1)}$ over $y$ gives the bound, uniformly
+on the torus. This argument also applies after grouping if the
+representatives used as anchors belong to the enlarged read supports,
+with their resulting occupancy.
+
+\begin{assumption}[Attachment bound at grouped insertions]
+\label{ch18:grouped-attachment}
+At each step of the replacement below, including a merger, the
+higher source coefficients with the specified weights fit the
+remaining site bound of Section~\ref{ch11:marked-step}. More explicitly,
+if $\delta_i>0$ is the unused margin in
+$(2B_i+1)^4\Sigma\le1$ after the unmarked and singleton contributions,
+require the left side of \eqref{ch18:anchored-conversion}, at the
+support exponent of the site test, to be at most
+$\delta_i/(2B_i+1)^4$. This bound uses the full read supports with
+all original large-field conditions, uniformly in the number of copies.
+\end{assumption}
+
+For distinct $B_i^2$-separated ancestors,
+\eqref{ch11:higher-induction} at the stronger exponent supplies the
+incidence $I_i(s+1)$ in \eqref{ch18:anchored-conversion}. The bound
+$C_e(e^{-B/64}H_f+\zeta)$ for this incidence must be small enough to
+pay the displayed occupancy and radius factors. Once several indices have been assigned
+one representative, a term of source degree two can be supported in
+a single covering ball. The separation gain for two distinct ancestors
+cannot then be invoked for those two indices. The following grouping
+calculation accounts for the change of weights and supports. Propagation
+of the attachment bound at all its mergers is an additional input.
+
 Use the square-zero source algebra of Chapter~\ref{ch11:insertions}.
 The total number of copies may be arbitrary, but a reflected cell
 contains a fixed number $n$ of insertion points. A group is a set of
@@ -219,7 +269,8 @@ than a bound on one response.
 
 \begin{proposition}[Lattice cluster replacement]
 \label{ch18:lattice-replacement}
-Let a cluster contain $n$ fields of total degree $W$. Choose
+Under Assumption~\ref{ch18:grouped-attachment}, let a cluster contain
+$n$ fields of total degree $W$. Choose
 $0\le\theta_-<\theta<\theta_+$ and scales $k,m,j$ with
 $\tau_k/T\to\theta_-$, $\tau_m/T\to\theta$, and $\tau_j/T\to\theta_+$. The cluster lies inside the centered block of scale $m+1$,
 its points lie on the scale-$j$ grid with separation at least

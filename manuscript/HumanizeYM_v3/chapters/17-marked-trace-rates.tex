@@ -9,14 +9,15 @@ expansion as an ordinary bounded function.
 
 \subsection{A differentiated block kernel}
 
-In the exact kernel $k^{(L)}_\beta$ of \eqref{ch04:kernel}, condition
+Let $\beta_{\rm f}$ be the incoming inverse coupling.
+In the exact kernel $k^{(L)}_{\beta_{\rm f}}$ of \eqref{ch04:kernel}, condition
 on the fine field $U$ and all auxiliary choices $\alpha$. Write
 $Q_e=Q_e^{\rm pred}(U,\alpha)$ for the resulting value of the averaging operation. By
 unitary invariance of the matrix norm \eqref{ch01:matrix-norm}, the
 conditional Haar density of $V_e$ is
 \[
- q_{b\beta}(V_eQ_e^{-1})
-    =Z_{b\beta}^{-1}\exp\bigl(-\tfrac{b\beta}{2}\|V_e-Q_e\|_G^2\bigr).
+ q_{b\beta_{\rm f}}(V_eQ_e^{-1})
+    =Z_{b\beta_{\rm f}}^{-1}\exp\bigl(-\tfrac{b\beta_{\rm f}}{2}\|V_e-Q_e\|_G^2\bigr).
 \]
 For every fixed order $r$, compactness of $G$ and smoothness of the
 squared norm give
@@ -31,26 +32,28 @@ independent of $u$. For a product of link kernels the corresponding
 bound has an additional polynomial in the number of differentiated
 links. No lower bound on $q_\gamma$ is used.
 
-First truncate the exponentially local current and the kernels of the critical-configuration map (the coefficients of its Taylor expansion in the coarse field) on a finite neighborhood. For the vector field use a finite
-gauge-covariant extension of its controlled jets through field order four,
-not the uncontrolled higher derivatives of a deep transferred current.
-Use the coefficientwise gauge-covariant extension: replace each
-fixed-order curvature or covariant-difference monomial by its plaquette
+First truncate the exponentially local current and the Taylor kernels of the critical configuration on a finite
+neighborhood. Construct a gauge-covariant vector field from the
+controlled coefficients through field order four. Replace each
+curvature or covariant-difference monomial by its plaquette
 and contour-variable representative, and correct its lower jets
-triangularly through order four. Each fixed number of link derivatives
-adds only a fixed power of the contour length. The extension therefore
-has a bounded weighted norm at a strictly narrower exponential width;
-it is not an arbitrary jet section on a space of growing dimension.
-Complete in that weighted norm first and then truncate. All additional
-fixed-order derivative bounds depend only on the controlled jets and
-the fixed stage. Extend this local small-field formula smoothly to
-the compact product group. One can use a smooth cutoff
-supported strictly inside the logarithmic chart, equal to one on the
-smaller chart used for Taylor extraction, and then average over the
-compact local gauge group. Equivalently extend its finite covariant
-holonomy jets. This preserves the required jets and covariance.
-The finite derivative factors are inverse powers of the chart width and
-polynomials in the support size. They are allowed in the bounds below.
+triangularly through order four. To extend this representative over the
+entire compact group, fix $m\ge4$ above the number of link derivatives
+to be used and, for a based holonomy $u$, set
+\[
+ P_m(u)=\operatorname{proj}_{\gLie}
+     \sum_{j=1}^{m}\frac{(-1)^{j+1}}{j}(u-1)^j .
+\]
+The real orthogonal projection for the trace metric commutes with
+conjugation. Thus $P_m$ is smooth and equivariant on $G$ and
+$P_m(\exp X)=X+O(|X|^{m+1})$ near zero. In the finite holonomy-jet
+extension just described use $P_m$ for each based logarithm and the
+original unitary contour variables for transports. This gives the
+prescribed four-jet, including its covariance at the varied link.
+At any fixed derivative order the product rule costs at most a fixed
+polynomial in the contour lengths, since each undifferentiated
+transport has operator norm one. The strict margin in the coefficient
+width absorbs this cost.
 Only after this extension do we integrate by parts. For an exponentially
 local current do this first for finite support truncations. Fixed powers
 of the support length are absorbed by a strict margin in the
@@ -83,60 +86,73 @@ measurable product remains fixed under the change of variables in
 Chapter~\ref{ch06:large-fields}. Additional coarse derivatives act
 on the score and the common density ratio only. The bounded pointwise-jet estimate
 \eqref{ch06:actual-jet-integral} therefore applies with a fixed
-polynomial factor in $\beta$, support size and current derivative bounds.
+polynomial factor in $\beta_{\rm f}$, support size and current derivative bounds.
 Rooting the connected expansion at this extra factor gives the same
 expansion with insertions as in Chapter~\ref{ch11:insertions}. In particular
 large-field terms retain their original prescribed large-field sets.
 This argument does not differentiate the event indicators introduced when that
 conditional integral is subsequently decomposed.
 
-The small-field contribution needs a sharper identity than the absolute
-score bound. Fix the full dependence set of a rooted connected component and use one
-additional coarse derivative beyond those prescribed for the extracted
-coefficient. On its smaller small-field chart, make exactly the conditional
-Gaussian change of variables used to construct the small-field expansion.
-Write its normalized conditional integrand as $p(V,z)$ and its integral
-as $Z_{\rm ord}(V)$. For finite small-field selections, differentiation
-under this integral gives
+For the regular Taylor coefficient, work first on the open coarse
+chart where every plaquette is strictly small. By
+\eqref{ch04:effective-density} the only eligible covering family is
+empty. Write $\beta$ for the outgoing inverse coupling and
+$\beta S+\mathcal L$ for its path action on this chart and $\mathscr E(V)=\sum_i E_i^{\rm reg}(V)$ for its
+regular correction. The exact outgoing density is
 \[
- D_VZ_{\rm ord}[Y]=\int D_Vp[Y]\,dz,
- \qquad
- \int D_Vp[Y]\,dz
- =Z_{\rm ord}D_V\log Z_{\rm ord}[Y].
+ F(V)=\exp\{v_{\rm sc}|\Lambda|-\beta S(V)-\mathcal L(V)-\mathscr E(V)\}.
 \]
-Every Jacobian, relative determinant and conditional normalization is
-included in $p$; thus this is not the derivative of an unnormalized
-Gaussian moment. The absolutely convergent small-field logarithm, with
-one additional derivative, passes this identity to the countable expansion.
-By its definition in Chapter~\ref{ch09:renormalization},\mgubi{Issue 9: $Z_{\rm ord}$ is defined only above, for one component; $E_{\rm reg}$ is defined nowhere. Chapter~\ref{ch09:renormalization} gives this form with a constant only for related objects (the pure small-field block integral; the constant extracted once, globally; part (a) of Assumption~\ref{ch09:forest-assumption}, unproved). A constant for one component needs an argument.}
-\[
- Z_{\rm ord}=\mathcal C
-       \exp[-\beta S-\mathcal L-E_{\rm reg}],
- \qquad D_V\log\mathcal C=0.
-\]
-If an intermediate local normalization depends on $V$, it is included
-in $\mathcal L+E_{\rm reg}$, not in $\mathcal C$. Consequently the
-small-field score is \emph{exactly}
-$-\beta DS[Y]-D\mathcal L[Y]-DE_{\rm reg}[Y]$.
-The regular term is estimated using its already proved differentiated
-regular norm. We do not estimate it by the polynomial-in-$\beta$
-absolute score bound.
+Here $v_{\rm sc}$ is the single field-independent normalization of the
+whole block. An individual integrated polymer activity can have either
+sign or vanish. Differentiating the full identity gives
+\begin{equation}
+ F^{-1}\operatorname{div}_{\rm Haar}(FY)
+ =\operatorname{div}_{\rm Haar}Y-\beta DS[Y]-D\mathcal L[Y]
+    -\sum_i DE_i^{\rm reg}[Y] .
+ \label{ch17:regular-score}
+\end{equation}
+\mgubi{Issue 9: $Z_{\rm ord}$ is defined only above, for one component; $E_{\rm reg}$ is defined nowhere. Chapter~\ref{ch09:renormalization} gives this form with a constant only for related objects (the pure small-field block integral; the constant extracted once, globally; part (a) of Assumption~\ref{ch09:forest-assumption}, unproved). A constant for one component needs an argument.}\astra{Differentiated the full small-field density and stated the extra local identity needed for the trace estimate.}
+The logarithm in this argument is taken after summation. Equivalently,
+at fixed volume differentiate the absolutely convergent connected
+expansion for $\log F$, using the one extra derivative. The product
+rule marks one factor in a connected cluster. In $D_Y F/F$ all
+disjoint unmarked components cancel. This gives the regular coefficient
+after summing the rooted terms, including any intermediate
+field-dependent normalizations. Only supports meeting the links varied
+by $Y$ contribute to $\sum_i DE_i^{\rm reg}[Y]$. The margin in the
+exponential support weight absorbs the polynomial cost of summing their
+base points, so the anchored derivative norm applies before the
+finite Taylor projection. In particular no extensive factor
+$|\Lambda|$ multiplies that projection.
 
-This argument uses the full rooted component, not just the score
-stencil. In the rooted connected expansion, small-field factors in
-components disjoint from the component of the differentiated kernel cancel
-between the differentiated numerator and its normalization. Every term with a large fluctuation-field event anywhere in the connected
-component of the differentiated kernel, including a distant such event joined to the score, is kept in the complementary
-sum. The smooth cutoffs used above are constant on the smaller small-field
-chart; their derivatives are supported where at least one enlarged
-chart condition fails. Attach this condition to its dependence set. The same
-Gaussian or energy estimate for the nested cutoffs bounds this new
-large fluctuation-field event, while all incoming prescribed large-field sets are retained.
-The absolute score bound is used only for these complementary terms,
-where the exponentially small probability of the large fluctuation-field event absorbs its polynomial
-$\beta$ factor. No derivative of a hard indicator is taken. This proves
-the small-field cancellation and the complementary large-field estimate
-separately, which is essential to preserve the regular power gain.
+Equation~\eqref{ch17:regular-score} computes the summed jet at the flat
+field. For the complementary terms use \eqref{ch17:kernel-divergence}
+as an identity of densities. A fluctuation event anywhere in the
+rooted component is retained with its dependence set. If such terms
+are estimated separately even on the small-field chart, their sum is
+subtracted from the full regular score before estimating the other
+terms. No derivative of an eligibility indicator enters either
+calculation.
+
+\begin{assumption}[Local representation of the differentiated density]
+\label{ch17:local-score-input}
+Fix the links varied by $Y$ and a protected small-field neighborhood
+containing its dependence set. For every compatible exterior field,
+assume that the connected expansion of \eqref{ch17:kernel-divergence},
+rooted at the differentiated factor and summed over the unmarked
+components, admits the following representation. After extracting
+$\operatorname{div}_{\rm Haar}Y-\beta DS[Y]-D\mathcal L[Y]$, its
+regular part is the corresponding localized sum of $-DE_i^{\rm reg}[Y]$,
+up to terms carrying one of the retained large-field or fluctuation
+events. Require the anchored bounds of the once-differentiated regular
+sum, with the support of $Y$ attached, at all derivative orders used
+below and uniformly in the exterior field and period.
+\end{assumption}
+Equation~\eqref{ch17:regular-score} establishes the summed identity
+on the globally small chart. With the exterior fixed in a different
+sector, the allowed polymers change. The local representation in
+Assumption~\ref{ch17:local-score-input} for these restricted sums
+remains to be verified. The following transfer estimates use this input.
 
 \subsection{The finite degree-five coefficient}
 
@@ -324,17 +340,30 @@ using a margin in the support exponent; its tail obeys the same
 bound. This proves the proposition for the full local sum.
 \end{proof}
 
-The differentiated-kernel
-bound \eqref{ch17:kernel-score} applies to the complementary part.
-The complementary part retains the square root
-$\exp(-H^{1/5}/2)$ of the bound \eqref{ch04:activity-bounds} on the large-field activities. Combining Proposition~\ref{ch17:spatial-moments} with the high-field
-remainder, the nonwrapping contributions are bounded by
+For the complementary part use \eqref{ch17:kernel-score}. An
+incoming large-field activity retains half of its original exponent
+in \eqref{ch04:activity-bounds}. A selected energy event has the
+stronger cost $e^{-c\beta t_f^2}$. For a component carrying only
+fluctuation events the requisite estimate follows directly from
+Lemma~\ref{ch06:joint-tails}. Its threshold $T$ is comparable to
+$H$ at fixed adjacent stages, and its multiplicities $N,Q$ are
+polynomial in $\log\widehat\beta_k$. In that lemma take the tail
+parameter to be $H^{1/3}$. Then $T\ge M/2+QH^{1/3}$ eventually and
+$r\ge1$ distinct events have probability at most
+$(2N e^{-H^{1/3}})^r$. Even after Cauchy--Schwarz against the
+fixed-order Gaussian score moments this leaves both
+$e^{-H^{1/5}/2}$ and the fixed inverse powers per event used in the
+connected expansion. The deterministic implication
+\eqref{ch06:tail-event} is needed for these sector cutoffs.
+The global holonomy extension of $Y$ introduces no further cutoff
+event. Thus the nonwrapping contributions to the error satisfy
 \begin{equation}\label{ch17:sigma-error}
  C H^{-1/2}+C_j\widehat\beta_k^{-1/10}H^{C_j}
        +C_j\widehat\beta_k^{C_j}H^{C_j}e^{-H^{1/5}/2}.
 \end{equation}
-The fixed-order score has changed the polynomial constants, not the
-eligibility event \eqref{ch04:eligibility} of a large-field activity or its exponential gain.\mgubi{This is the source's meaning (v2 I-section: ``retains the original eligibility event''). The text above asserts that the same Gaussian or energy estimate bounds them, but not that the new large fluctuation-field events created by the cutoff derivatives of the score, in the complementary sum above, also gain at least $e^{-H^{1/5}/2}$; no counterpart found in v2 or existence/.} If $N_{\rm per}$ is the
+The last term includes fluctuations joined to the score away from
+its own stencil. Original large-field activities retain their
+eligibility condition \eqref{ch04:eligibility}.\mgubi{This is the source's meaning (v2 I-section: ``retains the original eligibility event''). The text above asserts that the same Gaussian or energy estimate bounds them, but not that the new large fluctuation-field events created by the cutoff derivatives of the score, in the complementary sum above, also gain at least $e^{-H^{1/5}/2}$; no counterpart found in v2 or existence/.}\astra{Used a global smooth holonomy extension for the score and derived the required exponential gain for the remaining fluctuation events.} If $N_{\rm per}$ is the
 period in scale-$k$ units, a wrapping term has covering number at least
 $N_{\rm per}/[10(2B_k+1)]-1$. Retaining two units of the support exponent gives the
 additional error

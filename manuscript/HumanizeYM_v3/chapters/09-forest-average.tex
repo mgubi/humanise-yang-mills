@@ -220,10 +220,11 @@ variables read there to the corresponding objects for $S''$.
 
 \begin{assumption}[Fixed-forest expansion]
 \label{ch09:forest-assumption}
-Under the hypotheses of Theorem~\ref{ch09:step-theorem} other than the
-present assumption, with an equivariant incoming representation
-data, the construction of this section has the following six
-properties.\mgubi{Issue 2: not proved. In existence/: (a) derived for one forest, its mask form asserted; (b), (e) argued; (c), (d) asserted; (f) a hypothesis. Lean has counterparts of (b), (c), (d), but for its own construction, not that of Chapter~\ref{ch06:large-fields}.}
+For the fixed-forest construction of Chapter~\ref{ch06:large-fields}
+at a step with the data of Theorem~\ref{ch09:step-theorem}, impose the
+following six properties. In particular, the mask identity in (a)
+and the identification of the preliminary families in (f) are inputs
+to the one-step theorem.\mgubi{Issue 2: not proved. In existence/: (a) derived for one forest, its mask form asserted; (b), (e) argued; (c), (d) asserted; (f) a hypothesis. Lean has counterparts of (b), (c), (d), but for its own construction, not that of Chapter~\ref{ch06:large-fields}.}\astra{Kept the six clauses as hypotheses. Gave the local marginal test for (b) and carried the outstanding hypotheses into the assembly theorem.}
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item \emph{Form.} For every forest $F\in\mathfrak T$ there are a
  countable set $\mathcal M$ of labels, each with a nonempty support
@@ -325,14 +326,21 @@ $f_M^F$ is an extension of $a_M^F$ beyond the configurations which are
 small-field on $X_M$. Such an extension is a choice, and its properties
 do not follow from those of $a_M^F$; this is why
 \textup{(b)}--\textup{(d)} are required of it separately.
-Part~(b) expresses that a
-factor reads a tree only in the blocks which meet its dependence set.
-For the Haar factors this requires comparing two local coordinate
-systems as images of the same product Haar measure. Part~(c) is how the
-constants of Chapters~\ref{ch05:gaussian} and~\ref{ch06:large-fields}
-are stated: there are finitely many tree shapes at fixed $L$, and the
-constants in \eqref{ch05:tree-comparison} are uniform in the allowed
-trees. Part~(d) holds when every ingredient is transported together
+For part~(b), write one term as an integral over the coordinates
+read by its factors. If two forests agree on $X_M$, it suffices that
+the integrands agree in those coordinates and that their marginal laws
+agree. For Gaussian coordinates this requires equality of the restricted
+mean and covariance, including both indices of every covariance entry.
+For the Haar variables it requires the same local change of variables.
+Integration then gives equality term by term, hence also after the
+absolutely convergent sum. Locality of a Gaussian precision matrix
+alone would not give this marginal identity. The localized inverses
+and the mask extensions in the actual expansion must satisfy this test.
+For part~(c), finiteness of the tree shapes at fixed $L$ controls the
+single-block constants in \eqref{ch05:tree-comparison}. Uniform bounds
+for a product over arbitrarily many blocks still require
+\eqref{ch09:joint-input} with its stated dependence on the support.
+Part~(d) holds when every ingredient is transported together
 with the forest. For the block kernel this is
 Proposition~\ref{ch04:kernel-properties}; the path action
 \eqref{ch04:path-action} is invariant; the incoming families are
@@ -963,13 +971,11 @@ equal shares at all sites of a support.
 \emph{Adapted under a further hypothesis.} The expansions with insertions of
 Chapter~\ref{ch11:insertions} average their activities with insertions over the forests by the same average, under
 Hypothesis~(H) of Section~\ref{ch11:marked-step}, which is not proved; under it the coefficient of $z_\varnothing$ is
-\eqref{ch09:averaged-gas}. The restarted steps of Section~\ref{ch11:restart-construction} use analogues of
-Assumption~\ref{ch09:forest-assumption} and of Hypothesis~(H) which are neither stated nor proved.
+\eqref{ch09:averaged-gas}. Assumption~\ref{ch11:restart-input} states the corresponding inputs for the
+restarted steps. Their verification for the modified local integrals remains open.
 
-\emph{Not yet adapted.} The histories of
-Chapter~\ref{ch10:trajectory} depend on the assumption through
-Theorem~\ref{ch09:step-theorem}. Chapter~\ref{ch06:large-fields} does
-not yet say that its forest is averaged afterwards. The zero-background
-computation of Section~\ref{ch17:quadratic-current} uses one translated
-forest and relies on an unproved independence of the forest for
-gauge-invariant quantities.
+\emph{Other uses.} Proposition~\ref{ch10:stability-assumption} requires a
+common action on activity labels also on the enlarged parameter domain.
+Lemma~\ref{ch05:change-forest} allows a translated forest in the
+zero-background calculation of Section~\ref{ch17:quadratic-current}
+for pullbacks of gauge-invariant quantities.

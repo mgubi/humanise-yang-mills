@@ -28,6 +28,7 @@ Source locators below use Scott labels unless marked M for Martin. A chapter wri
 | d_g, C_g | `dim_R g`; adjoint Casimir in that metric | same; C_g=2n² for defining SU(n) |
 | b₀, κ_G | `11C_g/(48π²)`, `11C_g/(24π²)` | same; coefficient's RG role later |
 | H₄, h | Group of signed coordinate permutation matrices, an element | Ch. 1; Scott conventions / Outline I.1.2 |
+| Ord₄, o, ō | The 24 orderings of the four canonical unit vectors. The ordering o specifies the contour between the two sites, and ō specifies the contours from the patch center. | Ch. 4, local gauge transformations |
 | e_μ | Coordinate unit vector, μ=1,…,4 | Ch. 1 |
 | Λ_s, E_s | `(Z/sZ)^4`, positively oriented links | Ch. 1; M lattice.tex ex-lattice |
 | r_s(y), hat y | Centered representative; physical point a_N r_s(y) | Ch. 1; eq:I12-physical-placement |

@@ -28,7 +28,17 @@ bounds for the representations of Chapter~\ref{ch04:blocking}, not a
 new collection of physical theories. Stages are nested: the conditions
 of stage $j+1$ include those already required at stage $j$. At a fixed
 stage there are only finitely many permitted \emph{stage pairs} (the stages of the two scales of one step). Choose
-constants for all these pairs simultaneously.
+constants for all these pairs simultaneously. Before the block ratios,
+fix the smoothing orders on both sides of each permitted pair. For
+every insertion degree $d$ used there take the fine order at least
+$d+2$ and the coarse order at least $d+3$
+(Section~\ref{ch11:one-graph}). The current calculation uses three fine
+differences, hence an order at least five by \eqref{ch05:actual-bridge}.
+For Proposition~\ref{ch17:spatial-moments} take the order strictly above
+the largest polynomial degree tested there (taking it above five suffices
+for the degree-five tests). At a scale shared by two steps take the maximum
+of their requirements. All these maxima precede the bounds that depend
+on smoothing order.
 
 The order of choices is important. Fix the quadratic metric bounds,
 path widths and classical bounds first. Choose the odd block ratio
@@ -82,7 +92,12 @@ fixed cover paths, finite polynomials and the stage orders;
 Proposition~\ref{ch02:section-bounds} makes them independent of
 the block ratio, period and cutoff. Fix the stage column bound
 $C_j$, support exponent $\sigma_j$, and finite symmetry norm
-$\mathcal O_d$ before choosing the ratio. With
+$\mathcal O_d$ before choosing the ratio. In particular take $C_j$
+at least $\|T\|+1+s_f$ for every localization and fine graph radius
+admitted at this stage, including the finite symmetry factors in
+Section~\ref{ch11:one-graph}. Here one uses the pre-ratio bounds for
+these quantities, with the error in \eqref{ch11:graph-estimates}
+subsequently made at most one. With
 \[
  Q_{dj}=2+e^{81\sigma_j}(a_{dj}+C_j+2q_d),
  \qquad \delta_d=(2\mathcal O_d^2)^{-1},
@@ -426,12 +441,35 @@ renormalization of the step. It is not the vacuum energy renormalization. The co
 $\alpha_{N,m}$ fixed by the matching is the one already used in the exact step.
 
 The following strengthens the continuous finite-step statement of
-Theorem~\ref{ch09:step-theorem}. Its proof uses the additional numerical reserves already allowed
-in the scale choices.
+Theorem~\ref{ch09:step-theorem}. It also uses the following extension
+of its hypotheses.
+
+\begin{assumption}[Activity labels on the comparison domain]
+\label{ch10:wide-input}
+For a fixed step fix the ambient input and output label sets, including
+zero entries, and a permutation of each set for each lattice symmetry,
+independent of the input, parameter and cutoff. On the full domain
+$\|x\|\le1$, $33/40\le\chi_{m+1}\lambda\le47/40$, assume that the
+local formulas, forest marginals, selected terms and assignments of
+Section~\ref{ch09:forest-average} use these label identifications and
+obey their transport identities. Assume the preliminary regular bound
+\eqref{ch09:early-bounds} for this same choice on the real comparison
+lines used below, at the requested fraction $\theta$.
+\end{assumption}
+On this domain the equivariance equations with the fixed permutations
+are linear in the arrays. The products, absolutely convergent sums and
+finite-group averages in the step then commute with these permutations
+by reindexing. Verifying the common labels, transport and real bounds on
+the enlarged domain is a separate input. The narrow-band theorem
+controls the output of each admissible step. Comparing two inputs
+also requires the common identification of their labels.
 \begin{proposition}[Quantitative comparison on the common data]
 \label{ch10:stability-assumption}
-The step maps are defined for every prescribed narrow-band inverse coupling
-sequence and every allowed activity array of norm at most $1/8$ (here an allowed array is in particular equivariant in the sense of Definition~\ref{ch09:equivariant}, a linear condition with fixed bijections of labels; the maps are those of Theorem~\ref{ch09:step-theorem} and are therefore subject to Assumption~\ref{ch09:forest-assumption}),
+Under the hypotheses of Theorem~\ref{ch09:step-theorem} on physical
+histories and Assumption~\ref{ch10:wide-input} on comparison arrays,
+the step maps are defined for every prescribed narrow-band inverse
+coupling sequence and every allowed equivariant activity array of norm
+at most $1/8$,
 including zero terminal arrays. They preserve that ball, satisfy
 $|Q_{m,N}|\le s_m/2$, and, on the same cutoff, obey
 \begin{align}\label{ch10:lipschitz}
@@ -516,7 +554,7 @@ therefore compare the same output construction on different lines.
 For the estimates one uses the explicit local expansion on the larger
 affine activity domain. Its polynomial products and convergent logarithmic
 series define the array and local scalar outputs there even when an
-extrapolated array has not been identified with a positive density.\mgubi{Issue 5: Assumption~\ref{ch09:forest-assumption} is stated under the hypotheses of the step theorem (positive density, narrow band of couplings). Not proved: equivariance of the outputs on extrapolated arrays and on the wider band; that the step maps preserve one fixed bijection of labels (asserted where the allowed arrays are introduced, and in existence/; a hypothesis in Lean).}
+extrapolated array has not been identified with a positive density.\mgubi{Issue 5: Assumption~\ref{ch09:forest-assumption} is stated under the hypotheses of the step theorem (positive density, narrow band of couplings). Not proved: equivariance of the outputs on extrapolated arrays and on the wider band; that the step maps preserve one fixed bijection of labels (asserted where the allowed arrays are introduced, and in existence/; a hypothesis in Lean).}\astra{Stated the extra label and transport hypotheses on the actual comparison domain, including extrapolated arrays.}
 Positivity is required for the histories of densities, not for this algebraic
 extension of their local comparison formulas.
 
@@ -620,16 +658,19 @@ A connected covering number merely growing subpolynomially would not suffice
 inside an exponential weight; its uniform bound is used here.
 
 For completeness we explain the sharpening which makes this useful.
-At each real point, the stronger one-step remainder estimate gives
+At each real interpolation point apply the preliminary remainder bound
+of Assumption~\ref{ch10:wide-input} with $\theta=3\varepsilon$. This gives
 \[
- \mathcal N(H(t))\le 3\varepsilon C_{\rm st}x^{-11/10}
+ \mathcal N(H(t))\le 3\varepsilon c_j^{\rm pre}x^{-11/10}
                          +O(x^{-23/20+o(1)}),\qquad
  x=\widehat\beta_m,
 \]
-where $C_{\rm st}=c_j^{\rm pre}$ is the stage constant of \eqref{ch09:early-bounds} and $x^{-11/10}=\epsilon_m^{\rm reg}$, so that the first term is the regular bound $H_{\rm pre}$ there with $\theta=3\varepsilon$.\mgubi{This identification of $C_{\rm st}$ is inferred from the matching formulas in existence/ ($c^{\rm reset}$) and v2; no source states it for v3. The earlier split into a ``principal'' ($\varepsilon$) and a ``complementary'' ($2\varepsilon$) bound is dropped: no source defines it and only the sum is used.} The fraction $\varepsilon\le1/16$ can be made as
-small as desired before choosing the lower bound on the reference coupling. This is the
-small remainder estimate of Chapter~\ref{ch09:renormalization}
-applied to this same collection.
+where $c_j^{\rm pre}$ is the constant in \eqref{ch09:early-bounds}
+and $x^{-11/10}=\epsilon_m^{\rm reg}$. The array $H(t)$ here is the
+preliminary regular family, with the same projection, base points and
+support weights as in that estimate.\mgubi{This identification of $C_{\rm st}$ is inferred from the matching formulas in existence/ ($c^{\rm reset}$) and v2; no source states it for v3. The earlier split into a ``principal'' ($\varepsilon$) and a ``complementary'' ($2\varepsilon$) bound is dropped: no source defines it and only the sum is used.}\astra{Used the preliminary bound with its own constant and fixed its required fraction before the block ratio.} Fix the required fraction
+$\varepsilon\le1/16$ before choosing the block ratio and the lower bound
+on the reference coupling, in the order following \eqref{ch09:early-bounds}.
 Let a finite parameter evaluation have moment norm $M_q$ at a fixed radius $q$.
 Interpolation at $k+1$ fixed real nodes separates its moments through
 degree $k$ from the remainder. The interpolating evaluation functional has total

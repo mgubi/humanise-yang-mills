@@ -147,7 +147,8 @@ a prescribed error exponent, but not on positions, phases or $r$.
 
 \begin{proposition}[Cluster replacement on the same history]
 \label{ch18:replacement-input}
-For every finite degree $D$ and every $\epsilon>0$, on the geometry
+Under Assumption~\ref{ch18:grouped-attachment}, for every finite degree
+$D$ and every $\epsilon>0$, on the geometry
 just specified and for all sufficiently small $r$, the unsymmetrized reconstruction
 coefficients $b_\alpha(w;o)=b_\alpha(\tau_{-o}w)$, $|\alpha|\le D$, obey
 \[
@@ -174,8 +175,12 @@ uniformly under their rotations and conjugations.
 
 This is an analytic estimate on the chosen lattice family, not an assertion
 that any bounded expansion with insertions has an OPE. Its construction requires
-the estimate \eqref{ch18:signed-transport}, the bound \eqref{ch11:higher-induction} for the terms of source degree at least two,\mgubi{Formerly ``the stronger anchored marked support bound'', identified by its content. v2 (E-several-mark) asks for an anchored majorant and says it is ``not yet established''; v3 states \eqref{ch11:higher-induction} with an incidence bound. Whether that suffices here is not checked.}
-and the graded quotient comparison. In particular, if a cutoff-dependent field
+the estimate \eqref{ch18:signed-transport}, the attachment bound on
+the grouped supports in Assumption~\ref{ch18:grouped-attachment}, and
+the graded quotient comparison. Equation~\eqref{ch18:anchored-conversion}
+gives the conversion from insertion incidence to a sum at a lattice
+site. It records the extra support exponent and smallness needed beyond
+the bound $H_c\le1$ in \eqref{ch11:higher-induction}.\mgubi{Formerly ``the stronger anchored marked support bound'', identified by its content. v2 (E-several-mark) asks for an anchored majorant and says it is ``not yet established''; v3 states \eqref{ch11:higher-induction} with an incidence bound. Whether that suffices here is not checked.}\astra{Derived the incidence-to-site estimate and stated the remaining attachment bound through mergers as an OPE hypothesis.} In particular, if a cutoff-dependent field
 has coefficient size $\varepsilon_m$ at scale $m$, the needed quotient
 estimate is of the form
 \[
@@ -195,8 +200,8 @@ mean of $Z_D$. These are given by the lattice estimate of Section~\ref{ch18:latt
 
 \begin{theorem}[Phase-uniform finite-order expansion]
 \label{ch18:ope-theorem}
-The fixed coefficients
-\eqref{ch18:coefficients} satisfy, for every finite $D$ and
+Under the hypotheses of Proposition~\ref{ch18:replacement-input},
+the fixed coefficients \eqref{ch18:coefficients} satisfy, for every finite $D$ and
 $\epsilon>0$,
 \begin{align}
  |c_{j,a}(w;o)|&\le C r^{j-w_0-\epsilon},\qquad j\le D,\notag\\
@@ -419,9 +424,14 @@ Taylor operator acts first on the test function; the child operators act after
 it. They cannot be commuted for nested subsets. A partition of unity
 cannot be moved through these normal Taylor operators without its
 resulting diagonal jets. A one-shell estimate alone does not verify
-that stronger forest prescription. It is formalized but not used in the main result:\mgubi{Issue 10: true only for YangMills.\allowbreak JointExistence, which has no contact clause. YangMills.\allowbreak constructed has the forest prescription in its statement and proves its contact clause with it.} we use the fully
-specified pair-weighted subtraction \eqref{ch18:subtraction}, for which
-absolute convergence at all patterns of coincident points was proved directly.
+that stronger forest prescription. The original joint existence
+statement in Theorem~\ref{app:joint-existence} has no contact clause.
+The stronger formal construction (\texttt{YangMills.constructed})
+includes a contact clause using the forest prescription. The
+contact conclusion of Theorem~\ref{ch19:conditional} in this book
+uses the pair-weighted subtraction \eqref{ch18:subtraction}, for which
+Theorem~\ref{ch18:extension-theorem} proves absolute convergence also
+at multiple collisions.\mgubi{Issue 10: true only for YangMills.\allowbreak JointExistence, which has no contact clause. YangMills.\allowbreak constructed has the forest prescription in its statement and proves its contact clause with it.}\astra{Distinguished the original joint existence statement, the formal forest construction, and the contact extension proved here.}
 
 Two extensions agreeing on $\Conf_n$ differ by a distribution supported
 on $\Delta$. Along a smooth stratum, a finite-order difference is a sum

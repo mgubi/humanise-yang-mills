@@ -510,10 +510,29 @@ norms, the background derivatives at the critical configuration and the scaled i
 \label{ch07:contact}
 
 We verify the assertion about the contact correction to the determinant, defined below, for the averaging operation used in the
-block integral. Let $\zeta(x)$ be the representative of its critical configuration in centered
-coordinates (in which the local gauge transformation is normalized in the mean, Section~\ref{ch07:weighted}), with $\zeta(0)=0$ and tangent $(Wx,r_x)$, where $r_x$ is its
-coarse scalar component after recentering.
-\mgubi{Issue 10: which $W$? Both $W_a$ (then $r_x=-RW_ax$) and $W_F$ are possible. Independence of the choice needs invariance of $f$ under fine gauge transformations; only constant ones are stated.}%
+block integral. Choose the representative of the critical point whose
+fine tangent is $W_a x$ from \eqref{ch05:corrected-transport}. Indeed
+write $W_a x-W_F x=d_{0,f}\phi_x$, with $\phi_x$ linear in $x$ and zero
+at the block roots. Applying $k_x=\exp(-\phi_x)$ to the axial critical
+point in \eqref{ch01:gauge-action} adds precisely this forward
+gradient to its tangent. The rooted
+coarse frame is fixed. In the centered coordinates of
+Section~\ref{ch07:weighted}, $r=r_{\rm root}-Ru$, so the representative
+$\zeta(x)$ has $\zeta(0)=0$ and tangent $(W_a x,r_x)$ with
+$r_x=-RW_a x$. We use this representative throughout the following
+background differentiation.\mgubi{Issue 10: which $W$? Both $W_a$ (then $r_x=-RW_ax$) and $W_F$ are possible. Independence of the choice needs invariance of $f$ under fine gauge transformations; only constant ones are stated.}\astra{Chose $W_a$, computed its centered tangent, and checked invariance of the determinants under the based gauge change.}
+To check this choice, fix the gauge change at each background.
+In rooted left increments it acts on the edge $(y,\mu)$ by
+$\operatorname{Ad}_{k_x(y)}$, an isometry. The fine covariant
+derivative and its adjoint intertwine these edge and site isometries.
+The averaging map and the rooted frame obey their gauge transformation
+laws, so their differentials intertwine the same actions. Thus the
+gauge condition $F$ of Section~\ref{ch07:completion} intertwines them
+as well. At a critical point the full Hessian transforms by orthogonal
+congruence. The kinetic Hessian in left increments and the pullback
+of the penalty form transform by the same congruence, and the ghost
+operator by conjugation. Their determinants agree pointwise on the
+two representatives, hence also after differentiating in $x$.
 For each scalar determinant function $f(x,z)$, constant gauge transformations
 act orthogonally on its matrices and leave $f$ invariant. Every invariant
 linear functional on the simple Lie algebra vanishes, since it annihilates
@@ -521,7 +540,7 @@ brackets and $[\gLie,\gLie]=\gLie$. Applying this to each coordinate gives
 $Df(0)=0$. Thus
 \begin{equation}\label{ch07:tangent-chain}
  D^2[f(x,\zeta(x))](0)[u,v]
-   =D^2f(0)[(u,Wu,r_u),(v,Wv,r_v)].
+   =D^2f(0)[(u,W_a u,r_u),(v,W_a v,r_v)].
 \end{equation}
 Second derivatives of the critical-configuration map have disappeared for this
 specific reason. Matrix Hessians themselves need not have vanishing first
@@ -530,12 +549,19 @@ derivative; the statement is about their invariant scalar determinants.
 Use rooted coordinates (in which the local gauge transformation is normalized at the root of each block) for the following exact calculation. Let $w_x(v)$
 be the logarithmic change in the averaging operation under a fluctuation left increment
 $v$, with $w_x(0)=0$. Let $r(x)$ be the derivative of the penalty term
-with respect to that increment of the averaging operation, and set
+with respect to that increment of the averaging operation. In the joint
+left tangent coordinates of Section~\ref{ch07:completion}, put
+$M_{\rm act}(x)=\mathsf J(x)+F(x)^*F(x)$ at the critical point. Define
+$M_{\rm core}(x)$ by using the same fine kinetic Hessian and gauge-fixing
+term, and replacing the penalty Hessian by $H^*BH$, where
+$H=D_vw_x(0)$ and $B$ is the Hessian of the penalty in its logarithmic
+argument. Set
 \[
  S_x(a)_{ij}=\langle a,D_v^2w_x(0)[e_i,e_j]\rangle,
  \qquad Z(x)=S_x(r(x)),\qquad A(x)=M_{\rm core}(x).
 \]
-The Hessian chain rule gives $M_{\rm act}=A+Z$, with $r(0)=Z(0)=0$; we call $Z$ the \emph{contact term} of the averaging operation, and the difference in \eqref{ch07:contact-exact} below the \emph{contact correction}.\mgubi{Issue 10: $M_{\rm act}$, $M_{\rm core}$ are not defined. From the Lean definitions: $M_{\rm act}$ is $C=J+F^*F$ at the critical configuration; in $M_{\rm core}$ the penalty Hessian is replaced by $H^*BH$ (probably $C_0$ up to the change of coordinates; not verified).}
+The Hessian chain rule gives $M_{\rm act}=A+Z$, with $r(0)=Z(0)=0$.
+We call $Z$ the \emph{contact term} of the averaging operation, and the difference in \eqref{ch07:contact-exact} below the \emph{contact correction}.\mgubi{Issue 10: $M_{\rm act}$, $M_{\rm core}$ are not defined. From the Lean definitions: $M_{\rm act}$ is $C=J+F^*F$ at the critical configuration; in $M_{\rm core}$ the penalty Hessian is replaced by $H^*BH$ (probably $C_0$ up to the change of coordinates; not verified).}\astra{Defined both completed Hessians in the same coordinates. Their difference is the second derivative of the averaging map paired with the penalty gradient.}
 The change of fluctuation coordinates from rooted to centered is triangular with determinant one,
 so it does not change the determinant. Define $Y(x)$ by
 $\langle a,Y(x)\rangle=\tr(A(x)^{-1}S_x(a))$.
@@ -543,7 +569,7 @@ The averaging operation is covariant, and the matrices on the fluctuation coordi
 same congruence. Cyclicity of trace therefore makes $Y$ a covariant
 coarse vector. Constant gauge transformations imply $Y(0)=0$.
 
-The linear block identity $QW=I-b^{-1}K_c$ fixes the derivative of the
+The linear block identity $\mathcal QW_a=I-b^{-1}K_c$ from \eqref{ch05:actual-transport-identities} fixes the derivative of the
 penalty gradient:
 $Dr(0)=-K_c=:J$. Expanding $\log\det(A+Z)-\log\det A$ through degree two
 now gives
@@ -819,8 +845,13 @@ the preceding order argument.
 
 Folding the fine symbol into coarse momentum also preserves $\alpha$.
 The regulated determinant is gauge invariant, so its quadratic symbol
-annihilates longitudinal legs. For a nonzero alias the equation
-$K_f(k_l)N_l=A_lK_c(p)$ and the positive transverse fine inverse give\mgubi{Issue 10: $N_l$ is introduced only in the alias paragraph near the end of the chapter, and $A_l$ nowhere ($\mathcal A_l$ of Chapter~\ref{ch05:gaussian} is another object). Say that the alias amplitudes are those of $W_s$.}
+annihilates longitudinal legs. For a coarse plane wave $e^{ip\cdot y}v$,
+let $N_l(p)v$ and $A_l(p)v$ be its fine amplitudes at
+$k_l=(p+2\pi l)/L$ under $W_s$ and $M^*$, respectively, with the same
+Fourier normalization. Thus $K_f(k_l)N_l=A_lK_c(p)$ is the
+$l$th component of $K_fW_s=M^*K_c$. The fine-gradient correction to
+$W_s$ drops out by the Ward identity. At a nonzero alias the positive
+transverse fine inverse gives\mgubi{Issue 10: $N_l$ is introduced only in the alias paragraph near the end of the chapter, and $A_l$ nowhere ($\mathcal A_l$ of Chapter~\ref{ch05:gaussian} is another object). Say that the alias amplitudes are those of $W_s$.}\astra{Identified $N_l$ and $A_l$ as the alias amplitudes of $W_s$ and $M^*$.}
 $N_l^\perp=O(|p|^2)$, since $K_c(p)=O(|p|^2)$. Thus nonzero
 aliases contribute order four even when their longitudinal Fourier coefficients
 do not vanish. The zero alias has factors $L^4$ from
@@ -1145,8 +1176,8 @@ A final fixed strip reduction converts this to the weighted coefficient
 bound required in \eqref{ch07:inherited}.
 
 The order-four zero on the coarse lattice requires another argument.
-For aliases $k_l(p)=(p+2\pi l)/L$, let $N_l(p)$ be the Fourier
-coefficient at the alias $l$ of the linearization of the critical configuration. The coarse symbol is
+With the alias amplitudes $N_l(p)$ of $W_s$ defined in the proof of
+Proposition~\ref{ch07:comparison-prop}, the coarse symbol is
 \[
  H(p)=L^4\sum_l N_{-l}(-p)^{\mathsf T}S(k_l(p))N_l(p).
 \]

@@ -949,6 +949,37 @@ $\|\iota_Fz\|_2=\|z\|_2$ in unnormalized $\ell^2$ norms. This identifies the ver
 coordinates used by the Hessian with the arrays in the tree inequality
 below; no volume-dependent coordinate conversion occurs.
 
+\begin{lemma}[Change of block tree near the flat field]
+\label{ch05:change-forest}
+Fix the coarse links $V$. The block axial slices for two forests $F$
+and $F'$ are related by a based gauge transformation depending
+analytically on the fine links near the identity. It carries the local
+critical branch for $F$ to that for $F'$. In particular, the pullback
+of a gauge-invariant function along this branch has the same germ in
+$V$ for both forests.
+\end{lemma}
+\begin{proof}
+For a fine site $x$, let $k_U(x)$ be the ordered product of the links
+on the $F'$-path from the root of its block to $x$. Then $k_U=1$ at
+the roots. For every oriented edge $(x,y)$ of that tree,
+$k_U(y)=k_U(x)U(x,y)$, so $U^{k_U}$ is one on every $F'$ edge by
+\eqref{ch01:gauge-action}. This is the unique based gauge change with
+that property, by recursion along the tree. On the $F$ slice the
+inverse is the same construction with $F$ and $F'$ interchanged.
+Products, inverses and the logarithmic charts are analytic near the
+identity. This is the usual tree gauge fixing within each block
+\cite{Balaban1984Propagators}.
+
+The fine action is gauge invariant and the minimizing averaging
+operation transforms at the two block roots. A based change fixes
+both roots, so the classical action with its penalty at $V$ has the
+same value in the two slices. Their change of coordinates consequently
+carries a critical point to a critical point. Both branches pass
+through the flat configuration, and the local uniqueness in
+Section~\ref{ch05:stationary} identifies them after shrinking the
+neighborhood. Gauge invariance gives the last assertion by composition.
+\end{proof}
+
 \subsection{A common analytic branch for all values of the auxiliary index}
 
 The minimizing local gauge transformation and the averaging operation of Chapter~\ref{ch04:blocking} are
@@ -980,12 +1011,13 @@ imposed, not merely equality along the graph of a critical-configuration map. It
 uncut action; shrinking smooth cutoff plateaux are treated separately.
 
 Let $a$ be an infinitesimal fine field. For sites $x,x'$ in the patch
-at $Ly$, write $I_a(x\to x';o)$ for the signed sum of $a$ along the
-coordinate path from $x$ to $x'$ in order $o$. Let $H_{y,r}(a)$ be the
+at $Ly$ and an ordering $o\in\mathrm{Ord}_4$ as in Section~\ref{ch04:frames},
+write $I_a(x\to x';o)$ for the signed sum of $a$ along the corresponding
+coordinate path from $x$ to $x'$. Let $H_{y,r}(a)$ be the
 linearized local gauge transformation at offset $r$. Linearizing the equation for the minimizing local gauge transformation and
-averaging over the endpoint and coordinate order gives
+averaging over the endpoint and all $24$ orderings gives
 \begin{align}
- \tau_y(r)&=-\frac1{24|\mathbb B_R|}\sum_{r'\in\mathbb B_R}\sum_{o\in S_4}
+ \tau_y(r)&=-\frac1{24|\mathbb B_R|}\sum_{r'\in\mathbb B_R}\sum_{o\in\mathrm{Ord}_4}
  I_a(Ly+r\to Ly+r';o),\notag\\
  H_{y,r}(a)&=\tau_y(r)-\tau_y(0),&
  R a(y)&=-\sum_rw_r^{\rm av}H_{y,r}(a).

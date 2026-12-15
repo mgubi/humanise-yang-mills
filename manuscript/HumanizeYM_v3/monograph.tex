@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[a4paper,inner=30mm,outer=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage[a4paper,inner=20mm,outer=37mm,top=27mm,bottom=28mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{mathrsfs}
 \usepackage{booktabs,longtable,array,enumitem}
@@ -16,7 +16,7 @@
 \usepackage[figure]{hypcap}
 
 \marginparsep0.05in
-\marginparwidth1in
+\marginparwidth1.4in
 
 
 \definecolor{ymInk}{HTML}{24465C}
@@ -63,8 +63,9 @@
 \newcommand{\sky}[1]{\margincomment[purple]{SC: #1}}
 \newcommand{\wenhao}[1]{\margincomment[darkgreen]{WZ: #1}}
 \newcommand{\martin}[1]{\margincomment[orange]{MH: #1}}
+\newcommand{\astra}[1]{\margincomment[red]{Astra: #1}}
 % Notes of Massimiliano Gubinelli. ``Issue n'' is issue n of the fork mgubi/humanise-yang-mills.
-\newcommand{\mgubi}[1]{\margincomment[teal]{\raggedright MG: #1\endgraf}}
+\newcommand{\mgubi}[1]{\margincomment[teal]{MG: #1}}
 
 
 
@@ -162,6 +163,8 @@ because the source labels them theorems.
 \input{chapters/18-operator-products}
 \setcounter{chapter}{18}
 \input{chapters/19-assembly}
+\appendix
+\input{chapters/appendix-generalized-free-field}
 \backmatter
 \input{notation-index}
 \bibliographystyle{alpha}

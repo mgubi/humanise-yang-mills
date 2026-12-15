@@ -35,7 +35,8 @@ STEMS = [f"HumanizeYM-v3-{roman}" for roman, *_ in VOLUMES]
 
 def write_sources(work):
     master = (ROOT / "monograph.tex").read_text()
-    chapters = re.findall(r"\\input\{(chapters/[^}]+)\}", master)
+    main_text, appendix_command, end_matter = master.partition(r"\appendix")
+    chapters = re.findall(r"\\input\{(chapters/[^}]+)\}", main_text)
     numbers = [int(Path(p).name.split("-")[0]) for p in chapters]
     if numbers != list(range(1, VOLUMES[-1][2] + 1)):
         raise ValueError("Check the booklet boundaries against the current chapter list.")
@@ -69,8 +70,10 @@ def write_sources(work):
         lines += [rf"\IfFileExists{{{s}.aux}}{{\externaldocument[][nocite]{{{s}}}[{s}.pdf]}}{{}}"
                   for s in STEMS if s != stem]
         (work / f"{stem}-settings.tex").write_text("\n".join(lines))
-        (work / f"{stem}-chapters.tex").write_text(
-            "\n".join(rf"\input{{{p}}}" for p in chapters[first - 1:last]))
+        inputs = [rf"\input{{{p}}}" for p in chapters[first - 1:last]]
+        if last == VOLUMES[-1][2] and appendix_command:
+            inputs.append(appendix_command + end_matter.partition(r"\backmatter")[0])
+        (work / f"{stem}-chapters.tex").write_text("\n".join(inputs))
         lines = []
         for letter, entries in groupby(sorted(subjects[roman]), key=lambda entry: entry[0][0]):
             lines.append(rf"\indexletter{{{letter}}}")

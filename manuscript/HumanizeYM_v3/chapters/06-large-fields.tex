@@ -10,6 +10,11 @@ Large fluctuation-field events, the failures of smooth local cutoffs in the rema
 by simultaneous Gaussian tail estimates. These mechanisms use different
 estimates and must be combined under the same integral. Ba{\l}aban makes the same split, into large plaquette fields and large fluctuation fields~\cite{Balaban1988Expansions}; he adds the location of a large fluctuation field to the large-field region, whereas here the large-field set is not enlarged and these events are bounded by a joint Gaussian tail estimate.
 
+All integrals in a sector use one fixed tree in each block. The
+subsequent product average over those trees, and the hypotheses needed
+to take it after local integration, are given in
+Section~\ref{ch09:forest-average}.
+
 We work at two consecutive scales, the fine scale $m+1$ and the coarse scale $m$. The algebraic decompositions below
 are exact. The energy and differentiated integral estimates use
 uniform bounds for the chosen path components and for the non-flat matrices of a sector (a term of the decomposition below with fixed discrete data).
@@ -1020,7 +1025,17 @@ plaquette and $\|V_e-Q_e(U)\|_G<Wt_f$ on each tested coarse link.
 The associated factors of the partition-of-unity weights and the
 normalized weights of the auxiliary index there are equal to one. The bond increment is bounded
 by $Ct_f$ on this event, so a sufficiently broad fixed chart cutoff is
-also one. By convention, a cutoff factor other than a chart cutoff whose location (the projected corners of its plaquette, the endpoints of its edge, or its site) meets $A^{[300B]}$, and a chart cutoff on a link whose projected endpoints meet $A^{[304B]}$, is not written as one plus a cutoff remainder: it is kept whole as a factor of the sector, and its cutoff remainder is set to zero. Section~\ref{ch06:primitive-bounds} below imposes the corresponding conditions through distance $300B$ and retains the chart cutoffs through $304B$.\mgubi{Convention taken from Lean (YM.\allowbreak Connected\allowbreak Activity\allowbreak E6.\allowbreak Coat.\allowbreak mandatory, mayor, aura; definitions read by two agents) and existence/\allowbreak gaussian-warnings.\allowbreak tex; v3 did not state it. Not checked: that Lean's factor types are exactly v3's cutoff factors.} Every other cutoff remainder lies outside these neighborhoods and has these small-field neighborhoods.
+also one. By convention, a cutoff factor other than a chart cutoff whose location (the projected corners of its plaquette, the endpoints of its edge, or its site) meets $A^{[300B]}$, and a chart cutoff on a link whose projected endpoints meet $A^{[304B]}$, is not written as one plus a cutoff remainder: it is kept whole as a factor of the sector, and its cutoff remainder is set to zero. Section~\ref{ch06:primitive-bounds} below imposes the corresponding conditions through distance $300B$ and retains the chart cutoffs through $304B$.\mgubi{Convention taken from Lean (YM.\allowbreak Connected\allowbreak Activity\allowbreak E6.\allowbreak Coat.\allowbreak mandatory, mayor, aura; definitions read by two agents) and existence/\allowbreak gaussian-warnings.\allowbreak tex; v3 did not state it. Not checked: that Lean's factor types are exactly v3's cutoff factors.}\astra{Verified the unit plateaus of the local factors, including the uncovered-site indicator.} The
+fine-plaquette and coarse-link partition factors are on their unit
+plateaus at the strict bounds just obtained. Each local auxiliary
+probability density relative to uniform counting measure
+(\eqref{ch04:tag-law}) is one on the minimizing branch. The indicator
+excluding an uncovered fine large-field site is also one, since every
+incident plaquette is small and its anchor projects within one lattice unit
+of the parent site. The chart cutoff is one by the bond bound. Enlarging the
+tested neighborhood to $2B$ includes the plaquette reads at adjacent
+anchors. These exhaust the factors to which this cutoff-remainder
+argument is applied.
 Replacing $\xi$ by $\xi/2$ gives strict margins on a neighborhood and
 hence the zero-germ support condition. This proves the implication
 \eqref{ch06:tail-event} for these event indicators, with the fixed comparison term

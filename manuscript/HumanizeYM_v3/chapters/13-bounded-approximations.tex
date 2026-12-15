@@ -125,8 +125,13 @@ and its full transfer to $h$ is available at the weights $\omega_i^{\rm res}$.
 
 Here is the support calculation for its terms of source degree at least two, including those
 formed above $h$. Open the centered cells at $m$ with spacing at least
-$B_m^2$. This spacing persists because\mgubi{Issue 10: what persists, by induction, is spacing $B_i^2$ at scale $i$, not $B_m^2$.} $L_i\ge3$ and the adjacent
-support radii satisfy the schedule of \eqref{ch13:sharp-schedule}.
+$B_m^2$. At every finer scale $i$ the spacing in scale-$i$ units
+is at least $B_i^2$. Indeed the centered lifts multiply the period
+and pairwise distances by $L_i$. Allowing either point to move within
+its fine cell reduces their distance by at most $L_i-1$. Since
+$B_i^2\ge2$, $L_i\ge3$ and $B_{i+1}^2\le2B_i^2$ by
+\eqref{ch13:sharp-schedule}, the resulting distance is at least
+$L_iB_i^2-(L_i-1)\ge B_{i+1}^2$.\mgubi{Issue 10: what persists, by induction, is spacing $B_i^2$ at scale $i$, not $B_m^2$.}\astra{Stated the spacing in the units of each scale and gave the induction inequality.}
 Apply reweighting on the incoming fine support $X$. If it contains
 $r\ge2$ distinct ancestors of insertion points, then
 $B_{i+1}r\le64c_{B_{i+1}}(X)$ by \eqref{ch11:separated-cover}.

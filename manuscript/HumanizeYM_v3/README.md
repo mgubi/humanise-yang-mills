@@ -33,7 +33,7 @@ python3 tools/collect_references.py
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build monograph.tex
 ```
 
-The most recently reviewed draft PDF is copied to `monograph.pdf`; build logs and rendered review images stay in `build/`. The current source covers all nineteen planned chapters, including the current-transfer and arbitrary-radius estimates. The illustrated PDF is 304 pages. Its linked list of figures is on page x. Pages i–ii state the main theorem and point to the proofs of its parts. Consult `PROGRESS.md` for the final review record and the scope of the claims.
+The current draft PDF is copied to `monograph.pdf`. Build logs and rendered review images stay in `build/`. The current source covers all nineteen planned chapters, including the current-transfer and arbitrary-radius estimates. Appendix A states the original joint existence theorem and gives its realization by a generalized free field. The illustrated PDF is 315 pages. Its linked list of figures is on page xi. Pages i–ii state the main theorem and point to the proofs of its parts. Chapter 19 records the construction hypotheses and the additional inputs for the operator product expansion and the trace law.
 
 ## Four-booklet reading edition
 

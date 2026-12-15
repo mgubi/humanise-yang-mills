@@ -19,9 +19,13 @@ the scales with indices $m+1$ and $m$. In this chapter we examine a single step
 $m+1\to m$; unlike in~\cite{Balaban1984Propagators}, a step is not followed by a rescaling to the unit lattice. Write $L=L_m$, fix a positive integer \emph{smoothing order} $j$ (the number of convolution factors in the averaging weight $w^{\rm av}$ of Section~\ref{ch04:kernel-section}),
 and set $R=(j+3)L$. Fine links $U$ live on $\Lambda_{R_pD_{m+1}}$ and coarse
 links $V$ on $\Lambda_{R_pD_m}$. Patches are first described on the infinite
-lattice $\ZZ^4$ and then placed periodically. The constants and path coefficients
-introduced here are inputs; their simultaneous choice along a renormalization-group trajectory
-will require the later estimates.
+lattice $\ZZ^4$ and then placed periodically. Write $d_\infty$ for maximum
+distance in the lattice units of the scale in question, using periodic
+distance on a torus. For a set $X$, write
+$N_r(X)=\{y:\inf_{x\in X}d_\infty(x,y)\le r\}$ and
+$N_r(x)=N_r(\{x\})$. The latter is the centered cube of radius $r$.
+We specify the constants and path coefficients for one step. The later
+estimates will allow us to choose them along a renormalization-group trajectory.
 
 \section{Local gauge transformations and a symmetric choice}
 \label{ch04:frames}
@@ -37,10 +41,13 @@ The use of gauge-covariant averages in a renormalization transformation belongs 
 Ba\l{}aban's renormalization-group method~\cite{Balaban1987RG}; the precise
 branch rules below are part of the present construction.
 
-Let $\mathbb B_R=\{-R,\ldots,R\}^4$. For a permutation $o$ of the four
-coordinate directions, denote by $T_U(x\to y;o)$ the contour variable along the
-contour which changes coordinates in order $o$. For an initial point $z\in\mathbb B_R$,
-put
+Let $\mathbb B_R=\{-R,\ldots,R\}^4$. Write $\mathrm{Ord}_4$ for the set of
+the $4!=24$ orderings of the canonical unit vectors $e_1,e_2,e_3,e_4$.
+For $x,y\in\mathbb B_R$ and $o=(e_{\mu_1},\ldots,e_{\mu_4})\in\mathrm{Ord}_4$,
+the contour from $x$ to $y$ first changes coordinate $\mu_1$ from
+$x_{\mu_1}$ to $y_{\mu_1}$ in unit steps, then changes coordinate $\mu_2$,
+and so on. Denote its contour variable by $T_U(x\to y;o)$. For an initial
+point $z\in\mathbb B_R$, put
 \begin{equation}
  g_x^{z,o}=T_U(z\to x;o),\qquad
  h_x^{z,o}=(g_0^{z,o})^{-1}g_x^{z,o}.
@@ -53,24 +60,25 @@ Their distances from the identity are unchanged if the normalized transformation
 since that change conjugates every transformed link by the same matrix.
 
 A symmetric choice is possible if all relevant holonomies are close to the identity.
-For $x,y\in\mathbb B_R$ and orders $o,o_0$, define the holonomy based at the
-patch center by
+For $x,y\in\mathbb B_R$, choose any two orderings $o,\bar o\in\mathrm{Ord}_4$.
+Use $\bar o$ for both contours from the patch center and $o$ for the
+contour from $x$ to $y$. The resulting holonomy based at the patch center is
 \[
- \mathcal T_{xy;o}^{o_0}
-   =g_x^{0,o_0}T_U(x\to y;o)(g_y^{0,o_0})^{-1}.
+ \mathcal T_{xy;o}^{\bar o}
+   =g_x^{0,\bar o}T_U(x\to y;o)(g_y^{0,\bar o})^{-1}.
 \]
 Gauge transformations conjugate this holonomy, preserving its distance from the identity. Fix a small constant $\delta_{\rm fr}>0$.
-If $\|\mathcal T_{xy;o}^{o_0}-1\|_G<\delta_{\rm fr}$ for every
-$x,y\in\mathbb B_R$ and every $o,o_0\in S_4$, use the
+If $\|\mathcal T_{xy;o}^{\bar o}-1\|_G<\delta_{\rm fr}$ for every
+$x,y\in\mathbb B_R$ and every $o,\bar o\in\mathrm{Ord}_4$, use the
 normalized minimizer, with $h_0=1$, of
 \begin{equation}
  \mathcal E_U(h)=\frac1{48|\mathbb B_R|^2}
-   \sum_{x,y\in\mathbb B_R}\sum_{o\in S_4}
+   \sum_{x,y\in\mathbb B_R}\sum_{o\in\mathrm{Ord}_4}
        \bigl\|h_xT_U(x\to y;o)-h_y\bigr\|_G^2.
  \label{ch04:frame-energy}
 \end{equation}
-The condition that all these distances be strictly below $\delta_{\rm fr}$, the \emph{loop condition}, includes every order $o_0$, so it does not privilege a preliminary
-axial gauge.
+We call this uniform bound the \emph{loop condition}. It tests every
+choice of the ordering $\bar o$ for the preliminary axial gauge.
 
 If the loop condition fails, use axial gauge transformations. Fix $a_{\rm ax}\ge16$ and call a pair
 $(z,o)$ eligible when
@@ -80,9 +88,9 @@ $(z,o)$ eligible when
       \sum_{\square\text{ internal to }\mathbb B_R}\|U_\square-1\|_G.
  \label{ch04:axial-eligible}
 \end{equation}
-Choose one pair $(z,o)\in\mathbb B_R\times S_4$ uniformly among all
-eligible pairs. Use this same initial point and order throughout the patch:
-the gauge at each $x\in\mathbb B_R$ is given by $h_x^{z,o}$ in
+Choose one pair $(z,o)\in\mathbb B_R\times\mathrm{Ord}_4$ uniformly among all
+eligible pairs. With this same initial point and ordering throughout the
+patch, the gauge at each $x\in\mathbb B_R$ is given by $h_x^{z,o}$ in
 \eqref{ch04:axial-frame}. The coordinate paths from $z$ form a spanning
 tree, and in this gauge every link of that tree is the identity. On the minimizing branch give all
 pairs the same uniform probability weight, but let each pair specify the same minimizing
@@ -97,7 +105,7 @@ Its uniformity in the size of the patch is essential.
 There is a $\delta_{\rm fr}>0$, depending only on the matrix group, for
 which the minimizer of \eqref{ch04:frame-energy} with $h_0=1$ is unique
 whenever the loop condition holds. For every configuration and every fixed
-coordinate order, at least one initial point satisfies \eqref{ch04:axial-eligible}
+ordering $o\in\mathrm{Ord}_4$, at least one initial point satisfies \eqref{ch04:axial-eligible}
 with $a_{\rm ax}=16$. These constants do not depend on $R$.
 \end{lemma}
 \begin{proof}
@@ -114,11 +122,13 @@ Lie algebra. Hence on a sufficiently small convex ball about $1$,
 This is the mean-value estimate for $D\pi-\Pi_{\gLie}$, not a new
 projection theorem.
 
-Fix $o_0\in S_4$ and use the axial gauge with initial point at the origin, with this
-coordinate order. In this gauge the contour variable from $x$ to $y$ in order
-$o$ is $\mathcal T_{xy;o}^{o_0}$. On the minimizing branch the loop condition
-gives $\|\mathcal T_{xy;o}^{o_0}-1\|_G<\delta_{\rm fr}$.
-Reversing a contour inverts its contour variable and permutes the coordinate orders.
+Fix an ordering $\bar o\in\mathrm{Ord}_4$ for the axial gauge based at the
+origin. In this gauge the contour from $x$ to $y$ with ordering $o$ has
+contour variable $\mathcal T_{xy;o}^{\bar o}$. On the minimizing branch the
+loop condition gives $\|\mathcal T_{xy;o}^{\bar o}-1\|_G<\delta_{\rm fr}$.
+Reversing the contour inverts its contour variable and reads the list $o$
+backwards. Reversal is a bijection of $\mathrm{Ord}_4$, so each reversed
+contour occurs with the same weight in the average.
 A minimizer exists by compactness. Common left multiplication leaves the
 energy invariant, so minimization with the normalization $h_0=1$ also gives
 an unconstrained minimizer after allowing that common multiplier.
@@ -131,7 +141,7 @@ so that $1$ is nearest to their centroid $\bar h=|\mathbb B_R|^{-1}\sum_{x\in\ma
 Then $\|\bar h-1\|_G\le2\delta_{\rm fr}$. For each fixed $x$, minimization over the value at that point shows
 that $h_x$ is nearest to
 \[
- F_x(h)=\frac{1}{24|\mathbb B_R|}\sum_{y\in\mathbb B_R}\sum_{o\in S_4}h_y(\mathcal T_{xy;o}^{o_0})^{-1}.
+ F_x(h)=\frac{1}{24|\mathbb B_R|}\sum_{y\in\mathbb B_R}\sum_{o\in\mathrm{Ord}_4}h_y(\mathcal T_{xy;o}^{\bar o})^{-1}.
 \]
 Indeed, when varying $h_x$ to $v$, retaining the old $h_x$ in the
 diagonal term $y=x$ adds a nonnegative multiple of $\|v-h_x\|_G^2$,
@@ -160,9 +170,10 @@ For the axial gauge transformations, apply the usual plaquette telescoping
 argument to a rectangular slice $X$ with $r$ varying coordinates. Write
 $\Sigma_{\rm link}(X,U)$ and $\Sigma_{\rm plaq}(X,U)$ for the sums of
 $\|U_e-1\|_G$ over its internal positive links and
-$\|U_\square-1\|_G$ over its internal plaquettes, respectively. Choose a
-hyperplane $X_0$ of the slice perpendicular to the last coordinate whose internal plaquette sum
-is no greater than the average over such hyperplanes. Use the axial construction on
+$\|U_\square-1\|_G$ over its internal plaquettes, respectively. Among the
+hyperplanes of the slice perpendicular to the last remaining direction in
+the ordering $o$, choose $X_0$ with internal plaquette sum no greater
+than the average over those hyperplanes. Use the axial construction on
 that hyperplane, then extend it along the last coordinate, setting those links
 to one. Every remaining link differs from its translate, along the last coordinate, in the
 chosen hyperplane by a product of intervening plaquettes. By the triangle
@@ -174,8 +185,8 @@ inequality and unitary invariance of $\|\cdot\|_G$, with $n=2R+1$ we obtain
 \]
 Induction with the bound $4rn\Sigma_{\rm plaq}(X,U)$ closes because
 $n\Sigma_{\rm plaq}(X_0,U)\le\Sigma_{\rm plaq}(X,U)$.
-The construction follows the prescribed coordinate order; the chosen
-hyperplanes of the successive slices, one in each dimension, specify an initial point. At $r=4$ the bound is \eqref{ch04:axial-eligible}
+The successive slices remove the directions from last to first in $o$.
+Their chosen hyperplanes specify the initial point. At $r=4$ the bound is \eqref{ch04:axial-eligible}
 with constant $16$.
 \end{proof}
 
@@ -240,6 +251,11 @@ made first, followed by conditionally independent choices for the averaging oper
  \lambda(U,\alpha)\ge0,\qquad \sum_\alpha\lambda(U,\alpha)=1.
  \label{ch04:tag-law}
 \end{equation}
+The set $\mathcal A$ of possible indices includes all redundant choices.
+Relative to the uniform measure on $\mathcal A$, the density of the
+auxiliary choices is $|\mathcal A|\lambda(U,\alpha)$. Locally the
+corresponding density is the number of choices at that site or edge
+times its conditional probability. It equals one on a minimizing branch.
 Lemma~\ref{ch04:frame-lemma} supplies an eligible pair whenever it is needed.
 
 Fix the \emph{penalty parameter} $b>0$ of the block kernel.\martin{Apparently $b$ will be fixed throughout and could just be
@@ -316,8 +332,10 @@ of Haar measure, then sum \eqref{ch04:tag-law}. Fubini gives
 \eqref{ch04:exact-integral}, with absolute integrability following from
 the same computation applied to $|f|$.
 For covariance, gauge transformations conjugate the holonomies of the loop conditions and
-transform the endpoints of \eqref{ch04:connector}; signed lattice
-isometries permute initial points, orders and offsets and invert reversed links.
+transform the endpoints of \eqref{ch04:connector}. A signed coordinate
+symmetry sends each entry of an ordering to the positive unit vector on
+its image axis. It transports initial points and offsets and inverts links
+whose orientations it reverses.
 The objective functions and eligibility conditions are unchanged. Uniqueness
 on the minimizing branches, and reindexing of the finite alternatives,
 then give the stated covariance of the kernel.
@@ -372,7 +390,7 @@ The constant $C_j$ is independent of $L$ and $s$.
 \label{ch04:minimizing-frame-bound}
 Let $U$ be a link field on a finite lattice box $X$, and let $h$ minimize
 the objective \eqref{ch04:frame-energy} on $X$. Take uniform averages
-over the indicated sites $x,z\in X$ and coordinate orders $o\in S_4$.
+over the indicated sites $x,z\in X$ and all orderings $o\in\mathrm{Ord}_4$.
 There exists $c\in G$ such that
 \begin{equation}
  \operatorname{av}_x\|h_x-c\|_G
@@ -417,14 +435,15 @@ positive links by
  E_X(U)=\sum_{\mu=1}^4\ \sum_{\substack{x\in X\\x+e_\mu\in X}}
                        \|U(x,\mu)-1\|_G .
 \]
-For each coordinate order $o$ we have
+For each ordering $o\in\mathrm{Ord}_4$ we have
 \[
  \sum_{x,z\in X}\|T_U(x\to z;o)-1\|_G\le N\ell E_X(U).
 \]
 Indeed, choose $x,z$ independently and uniformly in $X$. On the
 segment in direction $\mu$, the other three coordinates are uniform on
-the $\ell^3$ transverse sites. Each is taken from $x$ or $z$ according
-to the order $o$. The triangle inequality bounds the segment distance by
+the $\ell^3$ transverse sites. A coordinate comes from $z$ if its unit
+vector precedes $e_\mu$ in the ordering $o$, and from $x$ if it follows.
+The triangle inequality bounds the segment distance by
 the sum of link distances along its entire coordinate line. Its expectation
 is therefore at most $\ell^{-3}$ times the sum over all positive
 $\mu$-links in $X$. Sum over $\mu$ and multiply by $N^2$.
@@ -508,6 +527,35 @@ bound $(2j+15)^4=O(j^4)$.
 \section{The regularity condition and the representation of the density}
 \label{ch04:density-coordinates}
 
+After a blocking step, we seek a representation of the density at scale
+$m$ in the form \eqref{ch04:effective-density}. For a link field $U$ on
+$\Lambda=\Lambda_{R_pD_m}$, the formula reads
+\[
+\begin{aligned}
+ \operatorname{dens}(\rho)(U)
+   &=e^{-V_\rho(U)}\sum_{\mathfrak a\in\mathfrak F_m(U)}
+                           \prod_{i\in\mathfrak a} K_i^{\rm lf}(U),\\
+ V_\rho(U)&=P^{\rm path}_{N,m}(\beta,U)
+                +\sum_i h_{X_i}(U)E_i^{\rm reg}(U)-v_{\rm sc}|\Lambda|.
+\end{aligned}
+\]
+The first factor contains the prescribed leading action $P^{\rm path}_{N,m}$
+of Section~\ref{ch04:leading-action}. The representation data $\rho$ specify
+a family of localized terms $(X_i,o_i,E_i^{\rm reg})$. The sum in $V_\rho$
+runs over this family. The domain $X_i$ and base point $o_i\in X_i$ are
+fixed before $U$ is evaluated. The term $E_i^{\rm reg}(U)$ contributes
+when the field is small on $X_i$, that is, when $h_{X_i}(U)=1$.
+The scalar term multiplies the unnormalized density by
+$e^{v_{\rm sc}|\Lambda|}$, a factor that cancels
+in normalized expectations.
+
+The second factor accounts for the large-field sites of $U$. Each family
+$\mathfrak a\in\mathfrak F_m(U)$ covers those sites exactly, and its weight
+is the product of the values $K_i^{\rm lf}(U)$ of its activities. The
+threshold below determines which sites are large-field. Definition~\ref{ch04:activities}
+specifies the two kinds of corrections, and Section~\ref{ch04:density-norms}
+gives the covering rule and the bounds that make both sums converge.
+
 The threshold used to distinguish small from large fields must remain fixed
 while the inverse coupling $\beta$ is varied for tuning. To express that distinction,
 let $\bar\beta>1$ and use the reference values
@@ -526,7 +574,7 @@ The reference value and threshold are not recomputed when that coupling
 changes. Their eventual compatibility with the schedule of Chapter~\ref{ch10:trajectory} is a later
 choice.
 
-At the present scale write $\Lambda=\Lambda_{R_pD_m}$, and let
+Let
 $\operatorname{Bad}_m(U)$, the \emph{large-field set} of $U$, be the sites incident to at least one plaquette
 with $\|U_\square-1\|_G>t_m$. The configuration $U$ satisfies the \emph{regularity condition} on a set $X$, which is then called a small-field region, if
 $X\cap\operatorname{Bad}_m(U)=\varnothing$; write the indicator of this condition as $h_X(U)$.
@@ -538,13 +586,15 @@ We keep two kinds of local corrections: the localized terms, whose sum is the \e
 \begin{definition}[Localized terms and large-field activities]
 \label{ch04:activities}
 A \emph{localized term} of the regular part of the action consists of a \emph{localization domain} $X_i$, a base point $o_i\in X_i$,
-and a real Borel gauge-invariant function $E_i^{\rm reg}$ local on $X_i$.
-It vanishes at the flat configuration and has the required number of
+and a real Borel gauge-invariant function $E_i^{\rm reg}$ of the links
+with both endpoints in $X_i$ (Definition~\ref{ch01:locality}).
+It vanishes at the configuration with every link equal to the identity and has the required number of
 ordered left derivatives on configurations satisfying the regularity condition on $X_i$.
 
 A \emph{large-field activity} has an \emph{exclusion support} $Y_i$, a nonempty \emph{prescribed large-field
-set} $I_i^{\rm bad}\subset Y_i$, and an additional Borel gauge-invariant
-condition, an event $\mathcal E_i^{\rm extra}$. Its real Borel value
+set} $I_i^{\rm bad}\subseteq Y_i$, and an additional Borel gauge-invariant
+event $\mathcal E_i^{\rm extra}$. This event is the whole configuration
+space when the label imposes no further condition. The real Borel gauge-invariant coefficient
 $K_i^{\rm lf}$ depends on links internal to $Y_i$ and on the indicators of
 large-field sites in $Y_i$, and vanishes outside
 \begin{equation}
@@ -554,6 +604,14 @@ large-field sites in $Y_i$, and vanishes outside
 \end{equation}
 The additional condition reads the same links and large-field indicators.
 \end{definition}
+For a fixed activity label $i$, the set $I_i^{\rm bad}$ is part of the
+representation. The field supplies the set $\operatorname{Bad}_m(U)\cap Y_i$
+to compare with it. On the event \eqref{ch04:eligibility}, the coefficient
+$K_i^{\rm lf}(U)$ may still vanish. At Wilson initialization, for example,
+a component $I$ with the prescribed large-field pattern carries the weight
+$e^{-\beta d_I(U)}$, where $d_I(U)$ is the residual plaquette energy assigned
+to that component (Section~\ref{ch09:wilson}).
+
 The names localized term, localization domain and regular part of the action are Ba\l{}aban's~\cite{Balaban1987RG,Balaban1988Expansions}. His localized terms are analytic, one for each connected localization domain, and bounded term by term; those used here are real Borel functions with finitely many derivatives, have a base point and an arbitrary localization domain, and are summed in a weighted $\ell^1$ norm. The word regular has two technical uses, as in his papers: the regular part of the action, and the regularity condition. Ba\l{}aban uses the word activity for the activities of a polymer expansion~\cite{Balaban1988Cluster}; its use for the large-field terms is particular to this book. Neither a localized term nor a large-field activity is assumed nonnegative. Both may be indexed by a
 countable set; their summability will be part of the norm conditions.
 
@@ -571,10 +629,10 @@ independence.
 \section{The prescribed leading action}
 \label{ch04:leading-action}
 
-The running coupling is a component of the representation relative to a prescribed leading
-action. Its construction will come from Gaussian integration and local
-matching; here we specify the form of that component without claiming
-the estimates needed to select it.
+We now specify the leading action $P^{\rm path}_{N,m}(\beta,U)$ in
+$V_\rho$. It assigns a cost to each plaquette and includes interactions
+among curvatures transported to a common site. Gaussian integration and
+local matching will determine the running coupling relative to this action.
 
 At scale $m$, fix constants $c_{\rm dir},c_{\rm lin},R^{\rm rel}>0$ with
 $16c_{\rm lin}<c_{\rm dir}$. Define
@@ -598,17 +656,20 @@ $t_m e^{\operatorname{dist}(x,y)/R^{\rm rel}}\ge2$ automatic. Any claim of
 locality must include the plaquettes of the remaining conditions in its dependence
 set.
 
-For each orientation $\mathfrak p=(\mu,\nu)$, fix a summable linear
-combination of transported curvatures,
+For each output orientation $\mathfrak p=(\mu,\nu)$, fix an absolutely
+summable family of coefficients $r_{\mathfrak p i}$. At a site $x$, the
+index $i$ labels an oriented plaquette $\square$ and a contour $\gamma$
+from $x$ to its base. As in \eqref{ch02:transported-curvature}, write
+$\mathcal F_{\mathfrak p i}(U,x)=U_\gamma F_\square(U)U_\gamma^{-1}$
+for its curvature transported to $x$. We then define
 \[
  \mathcal L^{\rm path}_{\mathfrak p}(U,x)
       =\sum_i r_{\mathfrak p i}\mathcal F_{\mathfrak p i}(U,x).
 \]
-Each $\mathcal F_{\mathfrak p i}$ is a plaquette curvature transported to
-$x$, as in \eqref{ch02:transported-curvature}. Also specify local real
-invariant multilinear expressions $A_i^{(q)}(U,x)$, $q=2,3,4$, in such
-curvatures, each multiplied by the indicator of the regularity condition on its declared
-support. The support of the expression contains the contours, plaquettes and base point; this
+For $q=2,3,4$, also specify local real invariant multilinear expressions
+$A_i^{(q)}(U,x)$ in $q$ transported curvatures. Each includes the indicator
+of the regularity condition on its declared support. The support of the
+expression contains the contours, plaquettes and base point; this
 indicator may read additional adjacent plaquettes. Assume the coefficient sums
 converge absolutely at the fixed finite volume. Set
 \begin{align}
@@ -624,7 +685,10 @@ converge absolutely at the fixed finite volume. Set
  &=\frac1{|H_4|}\sum_{h\in H_4}P^{\rm raw}_{N,m}(\beta,h^*U).
  \label{ch04:path-action}
 \end{align}
-The coefficients are held fixed as $\beta$ varies. Thus this action is
+The coefficients are held fixed as $\beta$ varies. The clipped cost, the
+squared path term, and the cubic and quartic terms enter with a factor
+$\beta$. The quadratic family $A_i^{(2)}$ is the loop term, independent
+of $\beta$ (Section~\ref{ch07:completion}). Thus this action is
 affine in $\beta$. Its ultimate normalization requires the quadratic
 coefficient in the $\beta$-dependent part to be the curvature square,
 and no such coefficient in the $\beta$-independent quadratic term $\sum_{x,i}A_i^{(2)}(U,x)$. Those are
@@ -641,14 +705,12 @@ does not differentiate the threshold or its indicator.
 \section{Representations by disjoint covering families, and their norms}
 \label{ch04:density-norms}
 
-Recall that $Y_i$ is an exclusion support and $I_i^{\rm bad}$ its prescribed large-field
-set, as in Definition~\ref{ch04:activities}. Let
-$\mathfrak F_m(U)$ be the finite subsets $\mathfrak a$ of large-field
-activity indices such that the $Y_i$, $i\in\mathfrak a$, are pairwise
-disjoint and
+For a given $U$, let $\mathfrak F_m(U)$ consist of the finite sets
+$\mathfrak a$ of large-field activity labels whose exclusion supports
+$Y_i$ are pairwise disjoint and whose prescribed sets satisfy
 $\bigcup_{i\in\mathfrak a}I_i^{\rm bad}=\operatorname{Bad}_m(U)$.
-We call them the \emph{disjoint covering families} of the large-field sites (in combinatorics, exact covers). They do not select a
-preferred partition into connected components.
+We call them the \emph{disjoint covering families} of the large-field
+sites (in combinatorics, exact covers).
 
 \emph{Representation data} $\rho$ consist of $\beta$, a real constant
 $v_{\rm sc}$ per site, the localized terms and the large-field
@@ -667,13 +729,15 @@ The empty product is one. Because each $I_i^{\rm bad}$ is nonempty, if
 there are no large-field sites the only disjoint covering family is empty and the sum
 is one. Otherwise a single support may cover two regions, or two disjoint
 supports may cover them separately; both alternatives belong in the sum.
+Thus the cover need not be the partition into connected components.
 Representation data satisfying the definitions alone need not give a positive density.
 Positivity follows when a later construction proves that its density equals
 an exact block integral of a positive input.
 
 Fix an integer derivative order $q\ge2$, a nonnegative spatial exponent
 $\varpi$, a support exponent $\sigma>0$ (the exponent of the support weight), and the threshold $t_m$.
-For a localized term with base point $o_i$, use the seminorm
+For each localized term, use its domain $X_i$ and base point $o_i$ from
+the representation data and define the seminorm
 \begin{equation}
  \|E_i^{\rm reg}\|_m
  =\sup_{0\le k\le q}\ \sup_{U,A_1,\ldots,A_k}
@@ -683,7 +747,8 @@ For a localized term with base point $o_i$, use the seminorm
 where $U$ ranges over configurations that satisfy the regularity condition on $X_i$.
 Each $A_r$ is a Lie algebra valued link field satisfying, on each link $e$ with initial site $e^-$,
 $|(A_r)_e|_{\gLie}\le t_m(1+\operatorname{dist}(e^-,o_i))^\varpi$.
-The left derivatives are those of Section~\ref{ch02:bounds}. The required
+As in Section~\ref{ch02:bounds}, $D_A^L$ differentiates at $s=0$ along
+$U_e\mapsto\exp(sA_e)U_e$. The required
 differentiability includes existence and uniform bounds at the boundary of the
 domain defined by the regularity condition, interpreted through the local expression $E_i^{\rm reg}$ itself;
 no derivative of $h_{X_i}$ is included.
@@ -711,14 +776,16 @@ requires a bound for the number of possible base points; it is not a harmless
 notational change. Likewise, replacing $Y_i$ by its dependence set
 changes the weight and requires a geometric estimate.
 
-Finite weighted sums ensure that \eqref{ch04:effective-density} is
-well-defined at fixed volume. Indeed
+Finite weighted sums ensure that both factors in \eqref{ch04:effective-density}
+are well-defined at fixed volume. Indeed
 \[
  \sum_i\|E_i^{\rm reg}\|_m\le|\Lambda|\mathcal E_m,\qquad
  \sum_i\sup|K_i^{\rm lf}|\le|\Lambda|\mathcal K_m,
 \]
-and the absolute sum over all finite subfamilies is at most
-$\prod_i(1+k_i)\le\exp(|\Lambda|\mathcal K_m)$.
+where the first bound controls the masked terms in $V_\rho$ by the case
+$k=0$ of \eqref{ch04:local-seminorm}. Each $Y_i$ contains a site, so
+$\sum_i k_i\le|\Lambda|\mathcal K_m$ as well. The absolute sum of the products
+over all finite subfamilies is at most $\prod_i(1+k_i)\le\exp(|\Lambda|\mathcal K_m)$.
 Restricting to disjoint covering families only lowers this bound. The estimate
 is a finite-volume convergence statement, not a uniform bound on the
 entire partition function.
@@ -728,8 +795,14 @@ entire partition function.
 
 The preceding representation data describe possible densities; their smallness
 conditions will describe the inputs of a one-step theorem. There are
-additional normalization conditions. On a nonwrapping localization domain\mgubi{Issue 10: ``nonwrapping'' is used in several chapters and never defined. In the sources: $10\,\mathrm{dist}(x,o)<n$ for all $x$ in the support, $n$ the period; Chapter 17 uses the factor $10$.}, choose
-centered coordinate lifts $\xi_{o_i}(y)$. For every pair of affine link
+additional normalization conditions. On a torus of period $n$ in lattice
+units, a localization domain $X$ with base point $o$ is \emph{nonwrapping}
+if $10\,d_\infty(y,o)<n$ for every $y\in X$, where $d_\infty$ is
+periodic maximum distance. Every fixed lattice stencil eventually satisfies
+this condition as $n$ grows. At a finite step the polymer expansion
+also sums over supports of unbounded covering number.\mgubi{Issue 10: ``nonwrapping'' is used in several chapters and never defined. In the sources: $10\,\mathrm{dist}(x,o)<n$ for all $x$ in the support, $n$ the period; Chapter 17 uses the factor $10$.}\astra{Defined the period-dependent bound and explained where wrapping supports occur.}\martin{Wouldn't anything that ever appears in the construction
+be `non-wrapping' for a fine enough grid anyway?}
+For a nonwrapping $X_i$, choose the unique centered coordinate lifts $\xi_{o_i}(y)$. For every pair of affine link
 fields of the form
 \[
  A_{(y,\mu)}=u_\mu+\sum_\nu\xi_{o_i}(y)^\nu v_{\mu\nu},

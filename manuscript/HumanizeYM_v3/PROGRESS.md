@@ -1,10 +1,10 @@
 # Progress and review record
 
-Updated 29 November 2026. The requested blueprint and a full first draft of the monograph are complete in this folder. The draft is **304 pages**, with all nineteen chapters, eleven figures, a notation index and 44 cited references. It is a working mathematical exposition of the supplied construction and still merits expert review; the writing and focused dependency audits are not independent certification of the underlying existence claim.
+Updated 2 December 2026. The draft is **315 pages**, with all nineteen chapters, the generalized free-field example in Appendix A, eleven figures, a notation index and 45 cited references. Theorem 19.1 lists the hypotheses used to assemble the Wilson family. Each of the 33 marginal comments by Massimiliano Gubinelli now has an adjacent response describing the revision or the remaining mathematical question.
 
 ## Delivered files
 
-- `monograph.pdf`: reviewed standalone PDF.
+- `monograph.pdf` and the four PDFs in `booklets/` contain the current annotated text.
 - `monograph.tex`, `preamble.tex`, `chapters/`, `figures/`, `references.bib`: complete buildable LaTeX sources.
 - `BLUEPRINT.md` and `blueprint/`: chapter/section instructions, bounded source packets, dependencies, shared notation, source translations and literature policy.
 - `audit/`: source matching, corrections and independent focused reviews.
@@ -13,15 +13,15 @@ Updated 29 November 2026. The requested blueprint and a full first draft of the 
 
 Chapters 4–9 develop the actual predictor, Gaussian/Hessian estimates, large-field bounds, local matching and nonlinear step. Chapter10 chooses one common schedule and proves fixed-scale convergence. Chapter11 supplies equation calibration, restarted histories, common polynomial extraction, comparisons for an arbitrary fixed number of insertions, replicated estimates and uniform differences.
 
-Chapters 12–16 develop the fixed-volume limit, continuum quotient, bounded real approximations, local cluster replacement, Ward identities, rotations, phases and reconstruction. The grouped lattice product argument is placed in Chapter13 so the annular estimate in Chapter14 has no dependency on later phasewise OPE. Chapter18 converts that result to finite-order phase-uniform operator products and separately constructs a conservative contact extension.
+Chapters 12–16 develop the fixed-volume limit, continuum quotient, bounded real approximations, local cluster replacement, Ward identities, rotations, phases and reconstruction. The grouped lattice product argument appears in Chapter 13. Equation (13.26) converts incidence at an insertion to a sum at a lattice site. Applying this bound when insertions merge requires Assumption 13.8. Chapter 18 uses that assumption for the phase-uniform finite-order operator product expansion. The distributional extension across the diagonals has a separate proof.
 
-Chapter17 now contains the current defect contraction, regulated contact calculation, marked coefficient estimates and comparison windows crossing arbitrary stage changes. The last spatial-remainder issue was resolved by the exact polynomial-preserving smooth response, the actual gauge-coordinate comparison, and the normalized Gaussian fluctuation gain g/t. Its coefficient bound is H^(-1/2), not the unsupported negative coupling power initially proposed. See `ch17-score-independent-review.md`, `chapter-17-spatial-moments-review.md`, `ch17-marked-rates.md` and the two variable-window reviews. The earlier open checkpoints in those audit files are historical; their final resolution sections record the implemented proof.
+Chapter 17 derives equation (17.25) by differentiating the full density on the globally small-field chart. Applying its regular terms in a protected neighborhood with arbitrary exterior field requires Assumption 17.3. The trace corollary in Chapter 19 cites this assumption. Lemma 5.3 supplies the change of block tree near the flat field used in the current calculation.
 
 Chapter19 assembles the construction and states the trace law separately to show which extra estimates it uses. No mass gap, unique phase, unique volume limit, block-choice independence, infinite OPE convergence or canonical positive contact hierarchy is claimed.
 
 ## Verification
 
-The master and its inputs comprise 50 TeX files. All chapter fragments are included, all explicit cross-references resolve, and all labels are unique. The PDF builds with all citations resolved and no overfull boxes. At first-draft delivery the PDF was rendered and inspected, including every newly written or changed region; unchanged regions were covered by the earlier recorded checkpoints. The final layout removes the nearly empty closing page of Chapter18.
+The master and its inputs comprise 51 TeX files. All chapter fragments are included, all explicit cross-references resolve, and all labels are unique. The PDF builds with all citations resolved and no overfull boxes. At first-draft delivery the PDF was rendered and inspected, including every newly written or changed region; unchanged regions were covered by the earlier recorded checkpoints. The final layout removes the nearly empty closing page of Chapter18.
 
 The terminology revision covers all nineteen chapters, the reading guide and the notation index. The revised PDF builds without warnings. Selected pages, including the contents and revised section headings, were rendered and inspected.
 

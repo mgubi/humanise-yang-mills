@@ -16,7 +16,12 @@ Throughout, the polynomial label space and its local section are
 $V_d$ and $P_d^{\rm loc}$ from Chapter~\ref{ch02:observables}.
 All block kernels are the normalized kernels of
 Chapter~\ref{ch04:blocking}. A \emph{history} means one fixed choice of these
-kernels, inverse couplings, adjacent path pairs, and local representations; the local representations are those of Chapter~\ref{ch09:renormalization}, whose activities are averaged over the forests (Section~\ref{ch09:forest-average}). Throughout this chapter we assume Assumption~\ref{ch09:forest-assumption}, which is not proved in this monograph, together with its analogue for the restarted steps of Section~\ref{ch11:restart-construction}, and, for the steps with insertions, its extension stated as Hypothesis~(H) in Section~\ref{ch11:marked-step}, which is not proved either.
+kernels, inverse couplings, adjacent path pairs, and local representations.
+We use the representation of Chapter~\ref{ch09:renormalization} with
+activities averaged over the forests (Section~\ref{ch09:forest-average}).
+This chapter requires Assumption~\ref{ch09:forest-assumption}, Hypothesis~(H)
+below for histories with insertions, and
+Assumption~\ref{ch11:restart-input} for restarted histories.
 The estimates of Chapters~\ref{ch06:large-fields} and
 \ref{ch09:renormalization} are used only on that same history.
 
@@ -272,11 +277,22 @@ $j$ is at most $(33B_c)^4(j+1)^4$, while losing one support exponent
 provides $e^{-j}$. Background roots have $L^4$ possible positions within the block;
 roots at insertion points have at most $g$ choices.
 
-Choose inflation factors $m,l\ge1$. The common local integral bound of
-Chapter~\ref{ch06:large-fields} may be applied with the insertion-free
-amplitudes inflated by $m$ for factors with a nonempty prescribed
-large-field set, and by $l$ for other corrections. Smallness remains available
-by increasing the lower bound on the reference coupling at fixed $m,l$.
+Choose inflation factors $m,l\ge1$. The input for insertion-free
+corrections is a joint product estimate. For every compatible finite
+collection $J$ of those corrections, let $w_j=m$ if $j$ carries a
+nonempty prescribed large-field set and $w_j=l$ otherwise. For
+nonnegative pointwise majorants $u_j$ on the same sector law $\nu$,
+require
+\begin{equation}
+ \left(\prod_{j\in J}w_j\right)\int\prod_{j\in J}u_j\,d\nu
+       \le \prod_{j\in J}b_j .
+ \label{ch11:inflated-product}
+\end{equation}
+The given $b_j$ must also have the site bounds used below. Thus two
+distinct selected corrections cost two multipliers even if they end
+up in the same connected component. For fixed $m,l$ the estimates of
+Chapter~\ref{ch06:large-fields} are used with these individual factors
+included in the majorants.
 A nonprincipal insertion factor is either pointwise at most its bounded
 amplitude divided by $l$, or supported on an event of conditional
 probability at most $l^{-1}$ and bounded by that amplitude.
@@ -333,7 +349,56 @@ in Proposition~\ref{ch11:joint-gaussian}, since it contains neither
 an insertion-free correction nor an incoming large-field factor.
 
 Finally normalize the insertion-free local gas by the same exact
-connected expansion as in Chapter~\ref{ch09:renormalization}, that is, with its activities averaged over the forests as in Proposition~\ref{ch09:forest-average-prop}; the normalization constant does not depend on the forest (part~(i) of that proposition). Assumption~\ref{ch09:forest-assumption} concerns only the construction without insertions, so the combination of the fixed-forest computation above with this average requires the following hypothesis, which is not proved in this monograph. \emph{Hypothesis~(H) (forests with insertions).}\mgubi{Issue 3: not proved. (1) Say that $F_\bullet\circ\varsigma^*$ is the pullback by the iterated lift of $\varsigma$ to the cutoff lattice. (2) The transport clause compares representations built from different insertions, so it is a claim about all finer steps, not a hypothesis on one step. (3) Locality in the forest of $[z_S]a_M^F$ for several insertions is assumed; existence/ has it as a hypothesis; Lean: no transport of insertions found.} For every forest $F$, the exact identity for the block integral of the incoming representation with insertions \eqref{ch11:local-source} has the form \eqref{ch09:fixed-forest-gas}, with the same constant $\mathscr N_F$ and function $\mathscr S$, with labels, supports $X_M$ (containing the dependence sets of the insertions carried by $M$) and prescribed large-field sets $I_M$ independent of $F$, and with activities $a_M^F(z,U)$ in $\mathcal A_{\mathcal I}$, Borel and gauge-invariant in $U$ and local on $X_M$, satisfying $\sum_M\sup_U\|a_M^F(\cdot,U)\|_\omega<\infty$; the labels comprise those of \eqref{ch09:fixed-forest-gas}, with the same supports and prescribed large-field sets and with coefficient of $z_\varnothing$ equal to the activity there, and further labels, which carry an insertion factor and whose coefficient of $z_\varnothing$ is zero; every coefficient $[z_S]a_M^F$ satisfies part~(b) of Assumption~\ref{ch09:forest-assumption}; the bounds of this section, in particular \eqref{ch11:integrated-component}, \eqref{ch11:marked-incidence} and the bounds $\Sigma$, $T_e\eta+a$, $k$, $\psi$, and every other estimate of this chapter which is made for one forest, in particular those of Section~\ref{ch11:actual-reader}, hold for every $F$ with right sides independent of $F$; and, for every $\varsigma\in\mathfrak G$, there is a bijection $M\mapsto\varsigma\cdot M$ from the labels for the insertions $F_\bullet$ onto those for the insertions $F_\bullet\circ\varsigma^*$, transporting supports and prescribed large-field sets as in part~(d), with $a^{\varsigma F}_{\varsigma\cdot M}[F_\bullet\circ\varsigma^*](z,U)=a^F_M[F_\bullet](z,\varsigma^*U)$, where $[F_\bullet]$ indicates the insertions from which the incoming representation with insertions is built. Under~(H), the proof of Proposition~\ref{ch09:forest-average-prop}(i)--(ii) applies coefficient by coefficient, because $\mathcal A_{\mathcal I}$ is commutative and the coefficients of activities with disjoint supports depend on the trees of disjoint sets of blocks: the identity holds with the averaged activities $\mathbb E_Fa_M^F$, which obey the same bounds, and its coefficient of $z_\varnothing$ is \eqref{ch09:averaged-gas}. Thus the density with insertions and the density without insertions are averaged by the same average over the forests. The estimates of this section are made for one forest and are used, through their uniformity in the forest, for the averaged activities.
+connected expansion as in Chapter~\ref{ch09:renormalization}.
+Proposition~\ref{ch09:forest-average-prop} averages its activities over
+the forests. Its part~(i) gives a common normalization constant. The
+additional conditions for insertions concern the whole history.
+
+\begin{assumption}[Hypothesis (H) for forests with insertions]
+\label{ch11:marked-forest}
+Fix a cutoff $N$ and a tuple $F_\bullet$ of microscopic insertions.
+Require the following for its representations at every step down to the
+scale under consideration, and for the histories of its lattice images.\mgubi{Issue 3: not proved. (1) Say that $F_\bullet\circ\varsigma^*$ is the pullback by the iterated lift of $\varsigma$ to the cutoff lattice. (2) The transport clause compares representations built from different insertions, so it is a claim about all finer steps, not a hypothesis on one step. (3) Locality in the forest of $[z_S]a_M^F$ for several insertions is assumed; existence/ has it as a hypothesis; Lean: no transport of insertions found.}\astra{Stated (H) for entire histories, gave the lift to the cutoff lattice, and identified multi-insertion locality as an assumption.}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For each forest the block integral of \eqref{ch11:local-source}
+has the form \eqref{ch09:fixed-forest-gas} in $\mathcal A_{\mathcal I}$
+with the same $\mathscr N_F$ and $\mathscr S$. Labels, supports $X_M$
+(including all insertion reads) and prescribed sets $I_M$ are independent
+of the forest. The activities $a_M^F(z,U)$ are local on $X_M$, Borel and
+gauge invariant, with $\sum_M\sup_U\|a_M^F(\cdot,U)\|_\omega<\infty$.
+At $z=0$ the old labels give their original activities and every new
+label gives zero.
+\item For every $S\subseteq\mathcal I$, agreement of two forests on
+$X_M$ gives identical coefficients $[z_S]a_M^F$. This is required for
+several insertions on one support. The integrated, incidence and site
+bounds of this section, and the single-forest estimates used below,
+including those of Section~\ref{ch11:actual-reader}, are uniform in $F$.
+\item For $\varsigma(y)=\varrho y+z$ at scale $m$, its iterated lift to
+the cutoff lattice is $\varsigma_N(x)=\varrho x+(a_m/a_N)z$ modulo
+the cutoff period. Write $F_\bullet^\varsigma=F_\bullet\circ\varsigma_N^*$
+componentwise. There are bijections of the labels on the two histories
+transporting supports and prescribed sets as in
+Assumption~\ref{ch09:forest-assumption}(d), and satisfying
+\[
+ a_{\varsigma\cdot M}^{\varsigma F}[F_\bullet^\varsigma](z',U)
+       =a_M^F[F_\bullet](z',\varsigma^*U)
+\]
+for every value of the formal sources $z'$. Here the forest at the
+current step and all earlier data are transported by the corresponding
+lifts of $\varsigma$.
+\end{enumerate}
+\end{assumption}
+
+Covariance of the block kernel gives transport of the exact densities
+by a change of variables at each finer step. Transport of the individual
+labels and the locality of all their coefficients are additional
+hypotheses for the chosen representation. Under (H), disjoint supports
+read disjoint sets of independent trees, so integrating the product
+over the forests factors coefficient by coefficient. Absolute summability
+therefore gives \eqref{ch09:fixed-forest-gas} with
+$\mathbb E_F a_M^F$ in place of each activity. Its coefficient at
+$z=0$ is \eqref{ch09:averaged-gas}, and the bounds pass to the average.
+
 If its local normalization corrections have total site bound $k$
 at exponent $v$ after the $l$ inflation, choose an output bound
 $\psi$ with $e^\Sigma-1+k\le\psi$.
@@ -386,8 +451,28 @@ raw remainder map $R_G$. For a common error bound $\epsilon$ above the bound $C_
                                   +\epsilon\|Gx\|_{\rm rem}.
  \label{ch11:graph-estimates}
 \end{align}
-The circle deletes the identity-field coordinate. Finite symmetry averaging
-only enlarges $C_d,\epsilon$ by fixed degree-dependent constants.\mgubi{Issue 6: this ``finite symmetry averaging'' is defined in no chapter.}
+The circle deletes the identity-field coordinate. Let $R_h^V,R_h^W$
+be the actions of a signed permutation $h\in H_4$ on the input and output
+of a linear coefficient or remainder map. On local functions the action
+transports the support and base point and sends $f$ to $f\circ h^*$.
+Write $hG=R_h^{\rm rem}G(R_h^V)^{-1}$ for the transported input graph.
+For $P_G=M_G$ or $R_G$ use the average
+\begin{equation}
+ (P_{\rm av})_G=\frac1{|H_4|}\sum_{h\in H_4}
+              (R_h^W)^{-1}P_{hG}R_h^V .
+ \label{ch11:map-average}
+\end{equation}
+For a graph-independent map omit the subscript $G$. For complex fields
+also average with the conjugate construction, transporting the graph
+in the same way. This preserves complex linearity. Reindexing the
+finite sum gives equivariance, in particular an intertwining map at an
+invariant graph. Apply the formula to both terms of the one-insertion
+decomposition, identifying the unmarked arrays by
+Assumption~\ref{ch09:forest-assumption} and the marked labels by (H).
+After transportation back, each decomposition represents the density
+of the original graph and insertion. By linearity at source degree
+one the averaged terms still represent that density. The bounds cost
+only the finite representation norms at degree $d$.\mgubi{Issue 6: this ``finite symmetry averaging'' is defined in no chapter.}\astra{Defined the symmetry average, including transport of the input graph, and checked the degree-one density identity.}
 
 Here is the smallness argument for the remainder, including large
 supports. Root the connected expansion at its unique factor with insertions;
@@ -1150,27 +1235,30 @@ $P_{N,p,d}$ compares the two local sections.
 The map used to normalize free comparison columns cannot be chosen
 independently of the polynomial that is integrated.
 Here is the construction from the single-insertion representation.
-Fix a polynomial degree $D\ge d$, to be increased below, before the
-stage derivative order; require $D+1$ derivatives.
-At the comparison scale $k$ put
+Fix a magnification exponent $b>0$ for $\rho=H^b$, a required
+accuracy exponent $v>0$ and the finite list of target labels of
+scaling dimension at most $d$. A monomial of such a label contains
+at most $\lfloor d/2\rfloor$ curvature factors. Put
+$p_d=\lfloor d/2\rfloor+1$ and choose an integer $D\ge d$ with
+$D>bd+p_d+v$. Only then choose the stage derivative order, at least
+$D+1$, and its lower bound on the reference coupling. Set
+$\gamma=1/[16(D+2)]$. At scale $k$ put $s=\widehat\beta_k$ and
 \[
- s=\widehat\beta_k,\quad H=e^{(\log\log s)^2},\quad
- M=\lceil(\log s)^2\rceil,\quad B=M^2,\quad b=8B,
- \quad \gamma=\frac1{16(D+2)}.
+ H=e^{(\log\log s)^2},\qquad M=\lceil(\log s)^2\rceil,\qquad
+ B_{\rm re}=M^2,\qquad R_{\rm p}=8B_{\rm re}.
 \]
-\mgubi{Issue 10: here $b=8B$ is the patch radius and grows with $s$; below ($D>bd+c_d+v$, $H^{bd+c_d}$) $b$ must be a fixed exponent, chosen before $D$. existence/\allowbreak actual-rank-purchases.\allowbreak tex says so explicitly; v3 dropped the sentence. Use two letters. $B$ also has three meanings in this section.}%
-The original insertion norm uses radius $M$, whereas the restarted
-representation uses radius $B$. These are different radii.
+The original support radius is $M$, the restarted radius is $B_{\rm re}$
+and the comparison patch has radius $R_{\rm p}$.\mgubi{Issue 10: here $b=8B$ is the patch radius and grows with $s$; below ($D>bd+c_d+v$, $H^{bd+c_d}$) $b$ must be a fixed exponent, chosen before $D$. existence/\allowbreak actual-rank-purchases.\allowbreak tex says so explicitly; v3 dropped the sentence. Use two letters. $B$ also has three meanings in this section.}\astra{Separated the growing patch radius from the fixed magnification exponent and set the order of choices.}
 
 Let $A u$ be the actual local polynomial coefficient in dimensionful
 normalization. The calibrated single-insertion bound controls the full
-regular series by $C_k\|Au\|_1$.
+regular series by $C_{J(k)}\|Au\|_1$.
 Split it at original connected covering number $M$.
 The part with covering number at most $M$ is contained in the
-radius-$b$ patch: a connected chain of $M$ original-radius cubes
-has diameter at most $4M^2+4M\le8M^2$.
+radius-$R_{\rm p}$ patch, since a connected chain of $M$ original-radius
+cubes has diameter at most $4M^2+4M\le8M^2$.
 The remaining part has norm at most
-$\eta C_k\|Au\|_1$, with $\eta=e^{-eM}$, by retaining one
+$\eta C_{J(k)}\|Au\|_1$, with $\eta=e^{-eM}$, by retaining one
 positive support exponent $e$.
 Keep its original event indicators and all original large-field terms.
 Only the near part is replaced below.
@@ -1180,15 +1268,15 @@ $\theta=s^{-1/2}H$, in this patch. The Taylor polynomial through
 ordinary degree $D$ of the near regular sum is well defined.
 Indeed the series of derivatives is absolutely bounded by the
 regular norm. Polarizing the directional derivatives bounds its
-coefficient sum by $C_D(1+n_b)^D C_k\|Au\|_1$, where
-$n_b=O(b^4)$ is the number of real link coordinates.
+coefficient sum by $C_D(1+n_{\rm p})^D C_{J(k)}\|Au\|_1$, where
+$n_{\rm p}=O(R_{\rm p}^4)$ is the number of real link coordinates.
 The Taylor remainder is bounded by
-$C_k\|Au\|_1\|x\|^{D+1}$, up to a fixed constant.
+$C_{J(k)}\|Au\|_1\|x\|^{D+1}$, up to a fixed constant.
 The finite degree-$d$ localization by radial Taylor expansion of the near sum is its
 prescribed local polynomial coordinate: all regular remainders have
 zero extracted polynomial. Applying the extraction to a Taylor polynomial instead of the
 holonomy curve itself changes this by at most
-$C(1+b)^a\theta$ times its coefficient norm.
+$C(1+R_{\rm p})^a\theta$ times its coefficient norm.
 This follows from the local holonomy equation: the normalized
 logarithm of a threshold holonomy and its linearized edge
 integral differ by $\theta$ times a fixed-degree polynomial
@@ -1198,13 +1286,13 @@ through degree $d$.
 All constants just used are fixed before $s$.
 A lower bound on the starting scale of the stage can impose
 \[
- C_k\le H^\gamma,\qquad
- C_D(1+n_b)^D\le H^\gamma,\qquad
- C(1+b)^a\le H^\gamma.
+ C_{J(k)}\le H^\gamma,\qquad
+ C_D(1+n_{\rm p})^D\le H^\gamma,\qquad
+ C(1+R_{\rm p})^a\le H^\gamma.
 \]
 The second and third inequalities follow from
-$\log b=O(\log\log s)=o(\log H)$; the first is a lower bound on the starting scale for
-the already selected stage column bound.
+$\log R_{\rm p}=O(\log\log s)=o(\log H)$. The first holds for the
+already selected stage constant once the starting scale is large enough.
 The discarded-support factor $\eta$ and the nonlinear ray
 error $\theta$ are smaller than every fixed inverse power of $H$.
 Consequently the ordinary linear radial Taylor localization of the resulting
@@ -1213,8 +1301,16 @@ uniformly in $N,p,u$.
 
 Convert links to linear sums of based plaquette curvatures in the
 axial gauge on this same patch. Let $W_u$ be the resulting raw
-polynomial in curvature divided by $g=\beta_{N,p,k}^{-1/2}$.
-Each axial row has coefficient sum at most $4bg/\theta$.\mgubi{Issue 10: this paragraph uses two facts on the patch axial gauge that v3 does not state: each link is a product of at most $4b$ plaquette holonomies, and $|x-y|\le C_Ga^2/\theta$. Both are proved in existence/\allowbreak actual-rank-purchases.\allowbreak tex.}
+polynomial in curvature divided by the fluctuation scale
+$g=\beta_{N,p,k}^{-1/2}$ of \eqref{ch01:coupling-conventions}.
+Choose the coordinate-path tree from the center of the nonwrapping
+cube. In this gauge the contour of a link is the path to its initial
+site, the link itself, and the reverse path from its final site.
+Move the link step through the later coordinate segments until the
+paths cancel. Each interchange inserts one oriented plaquette,
+transported to the base point. There are at most $4R_{\rm p}$
+interchanges, including negative coordinate steps. The linearized
+row therefore has coefficient sum at most $4R_{\rm p}g/\theta$.\mgubi{Issue 10: this paragraph uses two facts on the patch axial gauge that v3 does not state: each link is a product of at most $4b$ plaquette holonomies, and $|x-y|\le C_Ga^2/\theta$. Both are proved in existence/\allowbreak actual-rank-purchases.\allowbreak tex.}\astra{Gave the plaquette telescoping argument and the quadratic error bound for the link logarithm.}
 The coupling band gives
 $g/\theta\le\sqrt{8/7}\,H^{-1}$, so this row sum is eventually
 at most one. Thus $\deg W_u\le D$ and
@@ -1226,10 +1322,15 @@ choice of its separate activity representatives.
 The raw polynomial also approximates the same normalized local insertion
 on the restarted small-field region. Its threshold is
 $\vartheta=s^{-1/2}e^{(\log\log s)^{3/2}}$.
-Put $a=4b\vartheta$. The nonlinear axial link logarithm divided
-by $\theta$ and the linear sum of plaquette curvatures divided
-by $\theta$ differ by at most $C_Ga^2/\theta$, and their size is
-at most $2a/\theta=H^{-1+o(1)}$.
+Put $a=4R_{\rm p}\vartheta$. For an ordered product of $l\le4R_{\rm p}$ based plaquettes
+$P_j$, unitary invariance gives $\|P_1\cdots P_j-1\|_G\le j\vartheta$.
+Telescoping the product minus $1+\sum_j(P_j-1)$ costs at most
+$C_G\sum_{j<l}j\vartheta^2$. The logarithm of the product and the
+individual projected curvatures have the same linear parts as their
+respective chords, with quadratic errors on this chart. Thus the
+normalized logarithmic link $x$ and its linear curvature sum $y$
+satisfy $\|x-y\|_\infty\le C_Ga^2/\theta$ and
+$\max(\|x\|_\infty,\|y\|_\infty)\le 2a/\theta=H^{-1+o(1)}$.
 Taylor's remainder and replacement of one monomial factor at
 a time therefore give
 \begin{equation}\label{ch11:raw-polynomial-error}
@@ -1242,8 +1343,9 @@ $4H^\gamma H^{(-1+\gamma)(D+1)}\|Au\|_1
 The nonlinear coordinate error and discarded-support error
 are smaller than any required inverse power.
 For the solutions $u=u_{j,N,p}$ of the lift equations \eqref{ch11:simultaneous-detector-lifts} below, which satisfy
-$\|Au\|\le H^{bd+c_d}$, choose $D>bd+c_d+v$ before the stage
-orders to obtain error $H^{-v}$.\mgubi{Issue 10: impossible if $b=8B$, since $D$ is fixed before $s$.}
+$\|Au\|\le H^{bd+p_d}$ on the chosen tail, our fixed choice
+$D>bd+p_d+v$ makes the right side of
+\eqref{ch11:raw-polynomial-error} at most $H^{-v}$.\mgubi{Issue 10: impossible if $b=8B$, since $D$ is fixed before $s$.}\astra{The bound now uses the fixed $b$ and the factor count of the finite target list.}
 
 Let $K_k$ be the original same-insertion covariance of the
 Gaussian comparison. Define the polynomial used in Wick calculations by
@@ -1266,8 +1368,8 @@ For $p_u(y)=W_u(zy)$,
 \]
 The rescaled polynomial $p_u$ is the Taylor polynomial with
 the factor $g/\theta$ in its axial substitution cancelled.
-Its remaining axial rows have norm at most $4b$.
-Since $(4b)^D\le H^\gamma$ eventually, its coefficient bound is
+Its remaining axial rows have norm at most $4R_{\rm p}$.
+Since $(4R_{\rm p})^D\le H^\gamma$ eventually, its coefficient bound is
 $4H^{3\gamma}\|Au\|_1\le H^\alpha\|Au\|_1$,
 where $\alpha=4\gamma=1/(4(D+2))$.
 The finitely many radial Taylor coefficient functionals likewise have coefficient
@@ -1334,20 +1436,31 @@ localization map $T$, and normalized lifts all refer to the same
 terminal insertion.
 
 
-The common localization map may also be chosen equivariant under the
-finite signed coordinate group. Average the raw polynomial
-construction on domain and range before defining $T$.
-The insertion, covariance and radial Taylor localization have the
-corresponding covariance identities, so this preserves both
-the exact density comparison and its extraction of the coefficients of low scaling dimension.\mgubi{Issue 6: the covariance identities are not proved. The averaging preserves exactness only if the representation with insertions is covariant, that is, under Assumption~\ref{ch09:forest-assumption} and the transport part of Hypothesis~(H); say so here. All equivariance under the lattice group in this section comes from this step.}
-All errors are enlarged by at most a fixed finite symmetry
-norm. Since their relative bounds tend to zero, choose the
-threshold to make the averaged error at most one half.
-Average with conjugation at the same time. This uses one
-polynomial construction for all transformed columns, rather
-than symmetrizing independently chosen lifted vectors.
+Apply \eqref{ch11:map-average} to the raw polynomial construction,
+transporting the patch, axial paths, plaquette variables and all
+remainders together. Under Assumption~\ref{ch09:forest-assumption}
+and the history transport in (H), each transported-back identity is
+an identity for the same insertion. The original same-insertion
+covariance on the transformed patch is obtained by transforming both
+indices of its kernel. Wick contraction therefore commutes with this
+change of variables, as does Taylor extraction when the radial paths
+and the basis are transported too. Averaging these linear identities
+gives one common polynomial and an equivariant map $T$. More
+explicitly, $A$ intertwines the actions by the preceding one-insertion
+construction. A relative error $\delta\|Au\|_1$ before averaging thus
+gives $C_d\delta\|Au\|_1$ afterwards. The original relative error
+tends to zero, so the final bound is again at most
+$\tfrac12\|Au\|_1$ after increasing the threshold.\mgubi{Issue 6: the covariance identities are not proved. The averaging preserves exactness only if the representation with insertions is covariant, that is, under Assumption~\ref{ch09:forest-assumption} and the transport part of Hypothesis~(H); say so here. All equivariance under the lattice group in this section comes from this step.}\astra{Used history transport to average identities for the same insertion, including Wick contraction and the extraction error.}
 
-At a fixed comparison scale $k$ the one-step bounds for the coefficient of one transferred insertion (its $\ell^1$ norm at scale $m$ is at most $C_{J(m+1)}L_m^d$ times that at scale $m+1$, with the stage column bound $C_j$ of Section~\ref{ch10:choices}), applied successively from the reference scale $r(d)$ to $k$, give\mgubi{The one-step bound is not stated in v3. It is proved in v2 (E-one-mark, Lemma ``One marked step'') and in Lean (YM.\allowbreak Work.\allowbreak G08.\allowbreak cone\_step, proof read by an agent); existence/ assumes it. It follows from \eqref{ch11:graph-estimates} if $C_j$ dominates the bound on the localization map and $s_f$, which Section~\ref{ch10:choices} does not yet require. The $C_k$ earlier in this subsection is the same constant, $C_{J(k)}$.}
+For $J(m+1)=j$, \eqref{ch11:graph-estimates},
+$\|Gx\|_{\rm rem}\le s_f\|x\|_1$ and $\|S_L\|\le L^d$ give
+\[
+ \|M_Gx\|_1\le
+ \bigl(\|T\|L^d+\epsilon(1+s_f)\bigr)\|x\|_1
+ \le C_j L^d\|x\|_1 .
+\]
+The last inequality is the choice of $C_j$ in
+Section~\ref{ch10:choices}. Iterating from $k$ down to $r(d)$ gives\mgubi{The one-step bound is not stated in v3. It is proved in v2 (E-one-mark, Lemma ``One marked step'') and in Lean (YM.\allowbreak Work.\allowbreak G08.\allowbreak cone\_step, proof read by an agent); existence/ assumes it. It follows from \eqref{ch11:graph-estimates} if $C_j$ dominates the bound on the localization map and $s_f$, which Section~\ref{ch10:choices} does not yet require. The $C_k$ earlier in this subsection is the same constant, $C_{J(k)}$.}\astra{Derived the one-step coefficient bound from the graph estimate and added its constant to the stage schedule.}
 $\|u\|_1\le D_k\|Au\|_1$, uniformly in $N,p$, with $D_k=a_k^d\prod_{m=r(d)}^{k-1}C_{J(m+1)}L_m^d$; the factor $a_k^d$ undoes the dimensionful normalization of $Au$.
 The relative half-error therefore implies
 $\|u\|_1\le2D_k\|Tu\|_1$, so $T$ is injective and hence
@@ -1364,13 +1477,12 @@ The coupling band gives $\theta/g\le2H$, and therefore
  \|u_{j,N,p}\|_1
  \le2D_k\|S_{2H}W_\rho v_j\|_1.
 \]
-Their sum is a finite bound $B_k$ independent of cutoff and
+Their sum is a finite bound $B_k^{\rm lift}$ independent of cutoff and
 period. No bound uniform in the comparison scale is needed.
 Moreover $\|Au_j\|\le2\|Tu_j\|$ is bounded by a fixed
-power $H^{bd+c_d}$, where the additional exponent $c_d$
-depends on factor counts and the finite target list, not on
-$b$. This is the growth factor used when choosing the
-Taylor order and the geometric magnification.
+power $H^{bd+p_d}$. Indeed $W_\rho$ costs at most $H^{bd}$,
+and $S_{\theta/g}$ costs at most $(2H)^{\lfloor d/2\rfloor}$.
+The extra power of $H$ in $p_d$ absorbs the fixed target norms.
 
 Here $c_B(X)$ is the connected covering number at radius $B$.
 The support exponent multiplies $c_B(X)$ in an exponential norm,
@@ -1605,9 +1717,14 @@ the reported bound $G(x)=\exp\bigl(-a_*h(x)^2\bigr)$ with $4a_*\le K/2$ so that 
 leaves a fixed positive fraction. This choice is made before the
 thresholds. The amplitudes without prescribed large-field sites have a negative inverse coupling power
 times subpower factors; multiplying by $H^c$ for fixed $c$ retains
-that power, since $\log H=o(\log x)$. These margins establish the common
-product bound \eqref{ch11:integrated-component} for the following
-inflations, including their product over distinct prescribed large-field sets.\mgubi{Issue 10: the product hypothesis used here is not stated where the inflation factors are introduced (Section~\ref{ch11:marked-step}); existence/\allowbreak actual-mixed-marked-compiler.\allowbreak tex states it.}
+a negative power, since $\log H=o(\log x)$. Use
+\eqref{ch11:inflated-product} at these inflations on the restarted
+sector. Each distinct selected correction must have its own share of
+the joint energy bound. The choice $4a_*\le K/2$ pays the indicated
+$m$ from one such share, and a factor $1\le l\le\max(1,H^{q-3})$ is paid from the
+bound for each remaining correction.
+This is the product input of Assumption~\ref{ch11:restart-input}.
+The deduction of \eqref{ch11:integrated-component} then applies.\mgubi{Issue 10: the product hypothesis used here is not stated where the inflation factors are introduced (Section~\ref{ch11:marked-step}); existence/\allowbreak actual-mixed-marked-compiler.\allowbreak tex states it.}\astra{Stated the joint product estimate at the first use of the multipliers and identified the restarted input.}
 
 Use $e_*=e+2$, put $T=T_{e_*}$ and choose $\alpha\ge8T$.
 For $H^{-q}\le z\le H^{-4}$ and principal incidence at most $H^{-4}$,
@@ -2185,7 +2302,7 @@ choices of sufficiently large starting scales specified above, for each $e$ ther
 $G:\CC^r\to\CC^s$ and the following finite-cutoff approximations.
 For arbitrarily small $\eta>0$ one can choose a fixed comparison
 scale $k$, bounded real local polynomial coefficient families
-$u_{1,i},\ldots,u_{r,i}$ with $\|u_{j,i}\|_1\le B_k$, and finitely
+$u_{1,i},\ldots,u_{r,i}$ with $\|u_{j,i}\|_1\le B_k^{\rm lift}$, and finitely
 many bounded families of normalized local spectator insertions, all on the selected
 history, such that their point-correlation matrix $Q_i^0$
 satisfies
@@ -2213,7 +2330,7 @@ many free subset moments. These moments remain bounded as the
 rounded, rescaled configurations approach their fixed separated
 limit configurations. Thus choose one sufficiently deep $k$ to obtain the
 requested $\eta$. The exact lift equations give a fixed bound
-$B_k$ for all cutoffs and periods at that scale.
+$B_k^{\rm lift}$ for all cutoffs and periods at that scale.
 The product-moment estimate gives the chessboard bounds for normalized local insertions.
 No convergence or choice of a limiting equation subspace is used.
 \end{proof}
@@ -2275,10 +2392,10 @@ The $r$ vectors $\Pi_i u_{j,i}$ are therefore independent.
 They span $\operatorname{ran}\Pi_i$, since its dimension is
 exactly $r$. Writing $\Pi_i v=\sum_jc_j\Pi_i u_{j,i}$ gives
 \[
- \|\Pi_i v\|_1\le ArB_k\|c\|_\infty
-       \le2ArB_kK\|L_i\Pi_i v\|_\infty.
+ \|\Pi_i v\|_1\le ArB_k^{\rm lift}\|c\|_\infty
+       \le2ArB_k^{\rm lift}K\|L_i\Pi_i v\|_\infty.
 \]
-Take $Z\ge\max(1,2ArB_kK)$.
+Take $Z\ge\max(1,2ArB_k^{\rm lift}K)$.
 
 For the assertions on the values of the averaged functionals, inserting a distinguished trial of chessboard seminorm $u_i$ with the bounded spectator fields gives a bound $Cu_i$
 uniformly throughout the neighborhoods. Averaging preserves it.

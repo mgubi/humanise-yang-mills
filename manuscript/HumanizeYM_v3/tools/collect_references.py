@@ -6,9 +6,10 @@ import re
 out = Path(__file__).resolve().parents[1]
 root = out.parent
 sources = [root / 'Scott/references.bib', root / 'Martin/references.bib']
+# In a standalone checkout the published bibliography preserves the chosen source editions.
+sources += [out / 'bibliography-additions.bib', out / 'references.bib']
 sources += sorted((out / 'audit').glob('*.bib'))
 sources += sorted((out / 'blueprint').glob('*bibliography.bib'))
-sources += [out / 'bibliography-additions.bib']
 entries = {}
 for path in sources:
     if not path.exists():

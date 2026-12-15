@@ -53,8 +53,31 @@ cannot enter the quadratic pullback because the defect has zero first
 field derivative. Since $W_F-W_a$ is a fine gradient, the Ward identities
 of $E_b$ allow us to compute with the smooth representative $W=W_a$.
 
-For the exact Taylor-order statement we pass once more to a gauge-equivalent representative, the linearization $W_s$ built with the linear averaging operator $M$ (Section~\ref{ch05:actual-tangent}), and test Hessians on polynomial fields.\mgubi{Issue 8: polynomial fields live on $\ZZ^4$, the critical configuration of Chapter~\ref{ch05:gaussian} on a torus. One sentence is missing: the Hessian on the torus is the periodization of the one on $\ZZ^4$. Vanishing on a constant leg (used below) is false on a torus. Counterparts: existence/\allowbreak quadratic-pole-transport.\allowbreak tex; v2 I-section.\allowbreak tex.} By \eqref{ch05:corrected-transport}, $W_a-W_s=-d_{0,f}ERW_s$; since $E$ is bounded and $RW_s$ has a bounded coarse kernel, each column of this difference is the gradient of a bounded fine potential. Let $F$ be a gauge-invariant local function of the fine field with base point $o$ and zero first field derivative, and write $B(a,a')=D^2F(0)[a,a']$, whose kernel decays exponentially in the distances of both legs from $o$.
-The Ward identity on each leg, $B(d_{0,f}\phi,a')=B(a',d_{0,f}\phi)=0$, holds for finitely supported $\phi$ and, by this decay, also for bounded $\phi$ and fields $a'$ of polynomial growth: replace $\phi$ by its restriction to a large ball about $o$. Call a one-form with values in $\gLie$ a polynomial field of degree $r$ if its components in a basis of $\gLie$ are polynomials of degree at most $r$ in the coordinates. $B$ converges absolutely on pairs of polynomial fields, and the Taylor coefficient of multidegree $(\alpha,\alpha')$ at zero of the joint symbol of $B$, expanded about $o$, is a nonzero multiple of the value of $B$ on the fields $(x-o)^\alpha e$ and $(x'-o)^{\alpha'}e'$ with $e,e'$ constant. The symbol being analytic, \eqref{ch17:defect-four} for $F$ is therefore equivalent to
+For the exact Taylor-order statement use $W_s$ from
+Section~\ref{ch05:actual-tangent} and work on $\ZZ^4$. Here is the
+relation to the finite torus. For a fine period $n$ and a fixed lift
+of the base point $o$, the two-leg kernel on the torus is the
+periodization of the based kernel on the covering lattice,
+\[
+ B_n(\bar u,\bar v)=\sum_{k,l\in\ZZ^4}B_\infty(u+nk,v+nl).
+\]
+For the initial Wilson stencil this follows by reducing its link
+addresses modulo $n$. It persists under the quadratic transfer:
+fine translations commute with periodization, the finite $W_s$ is
+obtained by sampling its Fourier symbol on the coarse momentum mesh
+(Section~\ref{ch05:transports}), and its kernel is therefore the
+periodization in block coordinates of the infinite one. The
+contraction of each Hessian leg with $W_s$ commutes with these sums by
+absolute convergence. The axial representative gives the same finite
+contraction by the periodic Ward identity. This proves the assertion
+inductively for the pulled-back quadratic jets used here. The
+polynomial tests below use $B_\infty$. This matters because a constant
+link field on a torus of fixed period need not be a periodic gradient.\mgubi{Issue 8: polynomial fields live on $\ZZ^4$, the critical configuration of Chapter~\ref{ch05:gaussian} on a torus. One sentence is missing: the Hessian on the torus is the periodization of the one on $\ZZ^4$. Vanishing on a constant leg (used below) is false on a torus. Counterparts: existence/\allowbreak quadratic-pole-transport.\allowbreak tex; v2 I-section.\allowbreak tex.}\astra{Proved periodization for the transferred Hessian and placed the polynomial Ward tests on the covering lattice.} By \eqref{ch05:corrected-transport}, $W_a-W_s=-d_{0,f}ERW_s$; since $E$ is bounded and $RW_s$ has a bounded coarse kernel, each column of this difference is the gradient of a bounded fine potential. Let $F$ be a gauge-invariant local function of the fine field with base point $o$ and zero first field derivative, and write $B(a,a')=D^2F(0)[a,a']$, whose kernel decays exponentially in the distances of both legs from $o$.
+The Ward identity on each leg, $B(d_{0,f}\phi,a')=B(a',d_{0,f}\phi)=0$, holds for finitely supported $\phi$ and, by this decay, also for potentials $\phi$ and fields $a'$ of polynomial growth.
+Truncate $\phi$ at radius $R$ about $o$. The boundary and tail
+terms are bounded by a polynomial in $R$ times $e^{-cR}$ after a
+fixed reduction of the decay rate. In particular linear potentials
+are allowed on the covering lattice. Call a one-form with values in $\gLie$ a polynomial field of degree $r$ if its components in a basis of $\gLie$ are polynomials of degree at most $r$ in the coordinates. $B$ converges absolutely on pairs of polynomial fields, and the Taylor coefficient of multidegree $(\alpha,\alpha')$ at zero of the joint symbol of $B$, expanded about $o$, is a nonzero multiple of the value of $B$ on the fields $(x-o)^\alpha e$ and $(x'-o)^{\alpha'}e'$ with $e,e'$ constant. The symbol being analytic, \eqref{ch17:defect-four} for $F$ is therefore equivalent to
 \begin{equation}
  B(P,P')=0\qquad\hbox{for polynomial fields $P,P'$ of degrees $r,r'$ with }r+r'\le3.
  \label{ch17:polynomial-four}
@@ -62,7 +85,9 @@ The Ward identity on each leg, $B(d_{0,f}\phi,a')=B(a',d_{0,f}\phi)=0$, holds fo
 This condition does not depend on the center of the coordinates, since a translate of a polynomial has the same degree. Hence it holds for every fine translate of $E_b$, and so for $F=K_0E_b$, where $K_0$ is the finite combination of fine translates of the base point from Lemma~\ref{ch17:block-identities}; this $F$ is again gauge invariant with zero first field derivative, and its kernel decays exponentially because $K_0$ has range $CL$.
 Let $G=\mathcal IF$ be its composition with the critical configuration. For finitely supported coarse fields $a,a'$ the preceding paragraph gives $D^2G(0)[a,a']=B(W_Fa,W_Fa')=B(W_aa,W_aa')$, where the potential of the fine gradient $W_Fa-W_aa$ is bounded because it is a sum of values of $W_aa$ along the spanning tree of one block; and the Ward identity applied to the bounded potentials above gives $D^2G(0)[a,a']=B(W_sa,W_sa')$. The kernel of $W_s$ is $O(L^{-1})$ with exponential coarse decay (Section~\ref{ch05:transports}).
 Hence the coarse Hessian kernel of $G$ decays exponentially in the distances of both legs from the coarse block of $o$, its joint symbol is analytic, and for coarse polynomial fields $P,P'$ absolute convergence gives $D^2G(0)[P,P']=B(W_sP,W_sP')$. As for $F$, \eqref{ch17:defect-four} for $G$ is equivalent to the vanishing of these values when $r+r'\le3$.
-By \eqref{ch17:polynomial-response}, whose derivation in the proof of Proposition~\ref{ch17:spatial-moments} uses only the formulas of Chapter~\ref{ch05:gaussian}, $W_s$ maps a coarse polynomial field $P$ of degree $r<j$ to a fine polynomial field of degree at most $r$; its homogeneous part of degree $r$ is $L^{-r-1}$ times that of $P$, read in fine coordinates. Here $j$ is the smoothing order of the averaging weight, and $j\ge5$, since \eqref{ch05:actual-bridge} is used below with three fine differences.\mgubi{Issue 8: $j\ge5$ is stronger than the standing $j\ge4$ of Chapter~\ref{ch05:gaussian} and is not entered in the schedule of Chapter~\ref{ch10:trajectory}; nor are the requirements on the smoothing order in Section~\ref{ch11:marked-step} and in the proof of Proposition~\ref{ch17:spatial-moments}.}
+By \eqref{ch17:polynomial-response}, whose derivation in the proof of Proposition~\ref{ch17:spatial-moments} uses only the formulas of Chapter~\ref{ch05:gaussian}, $W_s$ maps a coarse polynomial field $P$ of degree $r<j$ to a fine polynomial field of degree at most $r$. Its homogeneous part of degree $r$ is $L^{-r-1}$ times that of $P$, read in fine coordinates. The smoothing order $j\ge5$ was chosen in
+Section~\ref{ch10:choices} to allow the three fine differences in
+\eqref{ch05:actual-bridge}.\mgubi{Issue 8: $j\ge5$ is stronger than the standing $j\ge4$ of Chapter~\ref{ch05:gaussian} and is not entered in the schedule of Chapter~\ref{ch10:trajectory}; nor are the requirements on the smoothing order in Section~\ref{ch11:marked-step} and in the proof of Proposition~\ref{ch17:spatial-moments}.}\astra{Added the difference, polynomial-test and insertion requirements to the common schedule.}
 If $r+r'\le3$, the two images therefore have degrees with sum at most three, and \eqref{ch17:polynomial-four} for $F$ gives $D^2G(0)[P,P']=0$. Thus $G$, and the pulled-back defect $L^5G$, satisfy \eqref{ch17:defect-four} on the coarse lattice.
 The same computation gives the exact rescaling of the first coefficients that need not vanish. Suppose that $B$ vanishes on all pairs of polynomial fields with $r+r'<n$, and let $P,P'$ be homogeneous of degrees $r,r'$ with $r+r'=n<j$. Then the parts of $W_sP$ and $W_sP'$ of lower degree contribute nothing, and $D^2G(0)[P,P']=L^{-n-2}B(P,P')$, with $P,P'$ read in fine coordinates on the right.
 No alias decomposition of the linearization and no projection off the fine gradient direction is used: fine gradients are removed by the Ward identity before any polynomial is inserted, and only the polynomial moments of $W_s$ enter.
@@ -163,10 +188,18 @@ covectors, with all mixed derivatives in the averaging operation and in the loca
 
 These formulas have period-independent bounds $C_{j,L}$ on one
 fixed smaller coarse Fourier strip. To check the width statement in this zero-background computation, take the forest of
-Section~\ref{ch05:actual-coordinates} to consist of the coarse translates of one reference tree. This fixes a free choice for the present computation only; the average over forests of Section~\ref{ch09:forest-average} is not used here, and independence of the forest is not claimed for the forest-dependent jets $z_2,z_3$ themselves. The bounds are used below only for pullbacks of gauge-invariant functions along the critical-configuration map; that these do not depend on the forest (the slices of the block axial gauge for two forests differ by a gauge transformation equal to one at the block roots) is used here and is not proved in this chapter.\mgubi{Issue 7: v3 has no such lemma. Lean has it near the zero configuration (YM.\allowbreak Work.\allowbreak F05.\allowbreak answer, from graph\_switch, fine\_switch, Forest.\allowbreak fold\_root; the proofs of the first two were not read). For the independent forests of Chapter~\ref{ch09:renormalization}, $\Pi_F$ does not commute with coarse translations.} Let $\Pi_F$ be projection onto the slice of the block axial gauge along the joint gauge
-directions; it then commutes with coarse translations. At zero it is computed by finite sums along the block tree
+Section~\ref{ch05:actual-coordinates} to consist of the coarse
+translates of one reference tree. By Lemma~\ref{ch05:change-forest},
+the gauge-invariant pullbacks computed with this choice have precisely
+the same jets at zero as with any other forest. The coordinate jets
+$z_2,z_3$ refer to this particular slice. Let $\Pi_F$ be its projection
+along the joint gauge directions. The translated trees give the same
+formula in every block, so this $\Pi_F$ commutes with coarse
+translations. For the independent forests of
+Section~\ref{ch09:forest-average} one must transport the forest as
+well.\mgubi{Issue 7: v3 has no such lemma. Lean has it near the zero configuration (YM.\allowbreak Work.\allowbreak F05.\allowbreak answer, from graph\_switch, fine\_switch, Forest.\allowbreak fold\_root; the proofs of the first two were not read). For the independent forests of Chapter~\ref{ch09:renormalization}, $\Pi_F$ does not commute with coarse translations.}\astra{Proved the change-of-tree lemma at the flat field and used translation invariance only for translates of one tree.} At zero it is computed by finite sums along the block tree
 and the local gauge transformation at the root; its coefficients and those of $\Pi_F^*$ have norm
-bounded by a finite $C_{j,L}$, but bounded range in coarse blocks.
+bounded by a finite $C_{j,L}$ and have bounded range in coarse blocks.
 The dual $\Pi_F^*$ extends a slice covector by zero on gauge directions.
 For such a covector the gauge-fixed inverse $\mathscr C^{-1}$ of
 Chapter~\ref{ch07:matching} solves the Hessian equation modulo gauge.
@@ -317,9 +350,15 @@ Section~\ref{ch17:current-suppliers}. They are distinct from the
 small-field threshold $t$ used in the norms with insertions.
 
 For completeness we describe the accompanying bounds needed in the
-regulator criterion. Subtract fixed local reference stress and curvature
-vector fields, whose leading Taylor coefficients by scaling dimension are those used initially.
-The reference functions have finite stencils and fixed coefficient bounds.\mgubi{Issue 8: gauge invariance of the reference stress is not stated; the division by two curls below uses the Ward identity on each leg.}
+regulator criterion. At each scale use as reference the initial
+finite-stencil plaquette formulas for $J_{ab}$ and $Y_b$ in
+Section~\ref{ch17:current}, read in the lattice units of that scale.
+Every based curvature in $J_{ab}(x)$ transforms by
+$\operatorname{Ad}_{g(x)}$. Invariance of the trace inner product
+therefore gives gauge invariance of the reference stress, and the
+reference vector field transforms in the adjoint representation at
+its output link's initial site. In particular the difference of the
+two stress Hessians has the Ward identity on each leg.\mgubi{Issue 8: gauge invariance of the reference stress is not stated; the division by two curls below uses the Ward identity on each leg.}\astra{Chose the plaquette reference stress explicitly and checked its gauge invariance on both Hessian legs.}
 The lowest jets of the transferred functions agree with them exactly.
 For the stress this follows from the exact rescaling at the end of the proof of preservation of the order of vanishing,
 applied with $n=2$ to the Hessian $B$ of $K_aJ_{ab}$. Its values on pairs of polynomial fields with $r+r'<2$ vanish: one leg is then constant,

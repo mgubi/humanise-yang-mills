@@ -8,6 +8,8 @@ The illustrations were drawn for this synthesis. The diagrams of transported cur
 
 The paragraph "The dilation current at short distance" after Theorem `ch17:all-radii` restores, in v3 notation, the remark `rem:trace-dilation-current` written by Stephanie Alexander for task #406 and merged in #424 (`manuscript/existence/trace-asymptotic.tex`). Its former assumptions, stress conservation at separated points and the unit-insertion identity, are now supplied by Proposition `ch14:normalized-stress` and Section `ch17:spectrum`. A formal check of the identity and of the limit against the pinned release `3456e5e` is in `stalex444/yang-mills-conformal-current` at `dbae2a6`; it is an acknowledgement, not part of the proof.
 
+Appendix A adapts Proposition 1.5 of the Martin manuscript and §8.2 of Trish's v2. Its Wilson insertions use the degree-zero zero field from the [formal proof in the Humanise project](https://github.com/hairer/humanise-yang-mills/pull/339). The correspondence of the statement with the release is recorded in [the Chapter 19 audit](audit/chapter-19.md).
+
 # Source migration and attribution — inherited adaptations in HumanizeYM_v2
 
 The base is Scott Armstrong, [*Yang–Mills informalization*](https://github.com/scottnarmstrong/yang-mills-informalization/tree/daf1db452866dd773b17aa955d534e56196a4efc), November 13, 2026 draft, commit `daf1db452866dd773b17aa955d534e56196a4efc`, Apache License 2.0. HumanizeYM_v2 revises that draft for exposition and corrects several local mathematical arguments. No authorship of the original Lean formalization is claimed. Original source notices and third-party notices remain applicable.

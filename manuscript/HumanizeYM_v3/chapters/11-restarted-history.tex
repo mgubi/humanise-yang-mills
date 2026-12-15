@@ -213,13 +213,37 @@ integral of the reduced density. Thus the object integrated is always $R$, also
 for every coefficient of a density with insertions. Deleting $E$ for the
 estimates on the reduced density never deletes it from the density identity.
 
+\begin{assumption}[Local integrals on the restarted window]
+\label{ch11:restart-input}
+At every adjacent pair of the window use the inherited paths and
+metric, common $\beta=\beta_{N,p,k}$, radii $B_i=b(x_i)^2$ and
+thresholds $\vartheta(x_i)$. Use reference parameters $r(x_i)$ for
+the cutoffs and the band $x_i/2\le\beta\le2x_i$ for the integral.
+Require the fixed-forest identities, mask extensions, locality,
+transport, comparisons on the tori used, and reassembly of
+Assumption~\ref{ch09:forest-assumption} for the reduced density with
+the factors $h_\alpha$ reinserted. The regular input for these factors
+is their weighted value bound. Require the corresponding forest
+bounds for the sector integrals on these data, in particular the
+joint product estimate \eqref{ch11:inflated-product} at the two
+choices of multipliers used on the window. For insertions require the
+coefficientwise locality, uniform bounds and transport of
+Assumption~\ref{ch11:marked-forest} on the history continuing from
+the original cutoff through the restart.
+\end{assumption}
+
+The numerical comparisons above specify the threshold and the available
+energy for this assumption. The fixed-forest integral identities and
+uniform estimates for these modified data still require verification.
+
 \begin{proposition}[One restarted history on the comparison window]
 \label{ch11:restart-family}
 Fix the finite degree and derivative requests and the comparison
 window with finest scale $k$, reference coupling $s=x_k$, and at most
 $(\log\log s)^4$ steps. Take its lower bounds on the starting scales large enough
 that $3s/4\le x_i\le s$ and
-$|\beta_{N,p,k}-s|\le s/8$. On the original adjacent path data there
+$|\beta_{N,p,k}-s|\le s/8$. Under
+Assumption~\ref{ch11:restart-input}, on the original adjacent path data there
 are representations $P_i$, $i\le k$ in that window, with the bounds
 $(B_i,\vartheta(x_i))$, common inverse coupling
 $\beta=\beta_{N,p,k}$, large-field bound $G(x_i)$ and additive
@@ -244,9 +268,12 @@ local fields, for the fixed requests.
 \begin{proof}
 Start with Proposition~\ref{ch11:restart-endpoint}.
 The coupling band gives $x_i/2\le\beta\le2x_i$ on every step.
-Only the inverse coupling is held constant; the reference couplings, original path pairs,
-metric floors, linearizations of the averaging operation and block axial charts (for every forest; the local integrals are formed for each forest and averaged over the forests as in Section~\ref{ch09:forest-average}, under the analogues for these restarted steps of Assumption~\ref{ch09:forest-assumption} and of Hypothesis~(H) of Section~\ref{ch11:marked-step}, which are stated for the original steps and are not proved)\mgubi{Issue 4: these analogues are not stated. The restarted steps do not satisfy the hypotheses of Theorem~\ref{ch09:step-theorem} (other radius, threshold, reference parameter; constant inverse coupling; regular family reinserted as local factors). v2 says the restart is not established; Lean takes the restarted trajectory as a hypothesis.} keep their
-original adjacent values. The inequalities for the reference parameter above
+Keep $\beta$ fixed and use the original adjacent reference
+couplings, path pairs, metric floors and linearizations of the averaging
+operation. For each forest use its block axial chart. Form the local
+integrals and then average as in Section~\ref{ch09:forest-average},
+using Assumption~\ref{ch11:restart-input}.\mgubi{Issue 4: these analogues are not stated. The restarted steps do not satisfy the hypotheses of Theorem~\ref{ch09:step-theorem} (other radius, threshold, reference parameter; constant inverse coupling; regular family reinserted as local factors). v2 says the restart is not established; Lean takes the restarted trajectory as a hypothesis.}\astra{Specified the data and joint estimates needed on the restarted window. The induction now assumes them explicitly.}
+The inequalities for the reference parameter above
 verify the radii and threshold comparisons in the local integral.
 The fine path and piecewise quadratic--linear function in that integral are exactly the ones in the
 incoming representation. A change of stage uses its own adjacent pair,
@@ -356,11 +383,17 @@ $e^{-\beta B_i^{\rm ref}}e^{-\ell_i}
 =e^{-A_i}e^{-(\ell_i+\beta B_i^{\rm ref}-A_i)}$;
 $B_i^{\rm ref}$ here is the base action, not the radius.
 
-At the sliced-integrand level the event indicators retain the finite factor counting the values of the
-auxiliary index\mgubi{Issue 10: this count and the ``normalized weight'' are not defined (Chapter~\ref{ch04:blocking} defines only the weights).}; it cancels the denominator of the normalized average over that index
-when the slices are summed. Signed orientations retain their original
-probability weights. Neither averaging introduces a second determinant
-or a second extracted normalization constant.
+For a fixed fine field the sliced integral sums over the finite set
+$\mathcal A$ of auxiliary choices in \eqref{ch04:tag-law}. Equivalently,
+for any integrand $I_\alpha$ it is
+\[
+ \frac1{|\mathcal A|}\sum_{\alpha\in\mathcal A}
+       (|\mathcal A|\lambda(U,\alpha))I_\alpha
+       =\sum_{\alpha\in\mathcal A}\lambda(U,\alpha) I_\alpha .
+\]
+The same identity holds for each conditional local choice. Ineligible
+values carry zero probability. The signed orientations retain their
+separate probability weights.\mgubi{Issue 10: this count and the ``normalized weight'' are not defined (Chapter~\ref{ch04:blocking} defines only the weights).}\astra{Identified the normalized weight as the density relative to uniform counting measure and displayed the cancellation.}
 The positive Gaussian prefactor determines a real scalar logarithm.
 No branch of a complex logarithm is chosen. The remaining
 large-field factors, including the regular logarithms with holes,
@@ -372,8 +405,21 @@ This and the bounds for the other components are $s^{-1/400+o(1)}$, within
 the available $H(s)^{-1/8}$ margin. The inflated connected bound
 gives outgoing large-field bound at most $m^{-1}\le G(x_i)^2$,
 hence at most $G(x_i)$. No residual path correction is left outside
-the regular family. Averaging the regular pieces over the finite
-signed motion group retains their anchored bound and invariant sum.\mgubi{Issue 4: invariance of the sum is asserted, as in existence/. It should follow from covariance of the exact restarted densities (a reviewer's inference, not written anywhere).}
+the regular family. To check symmetry, let $\varsigma$ be a signed
+lattice motion. At the comparison scale the density is invariant.
+At each step covariance of the kernel and invariance of fine Haar
+measure give $(\mathcal B_\beta D_{i+1})\circ\varsigma^*
+=\mathcal B_\beta(D_{i+1}\circ\varsigma_{\rm f}^*)$, where
+$\varsigma_{\rm f}$ is the fine lift. For the regular logarithm one
+also needs transport of its individual summands. Under
+Assumption~\ref{ch11:restart-input}, moving the forest and its labels
+preserves the product law of the trees, the compatibility graph and
+its Ursell coefficient. Reindexing the absolutely convergent regular
+cluster sum gives $\ell_i\circ\varsigma^*=\ell_i$. Both path sums in
+$\ell_i+\beta B_i^{\rm ref}-A_i$ are invariant by their orientation
+average. Averaging each localized summand with its transported base
+point consequently preserves the sum, and the triangle inequality
+preserves its supremum over base points.\mgubi{Issue 4: invariance of the sum is asserted, as in existence/. It should follow from covariance of the exact restarted densities (a reviewer's inference, not written anywhere).}\astra{Derived density covariance from the kernel and invariance of the regular sum by reindexing its transported clusters.}
 The exact factorization and reassembly thus give
 $D_i=\mathcal B^{(L_i)}_\beta D_{i+1}$ on every coarse configuration,
 including configurations on which the regularity condition fails. There is no division

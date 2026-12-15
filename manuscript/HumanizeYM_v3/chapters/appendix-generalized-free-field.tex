@@ -1,0 +1,389 @@
+% !TEX root = ../monograph.tex
+\chapter[Joint existence for a generalized free field]{A generalized free field satisfying the joint existence statement}
+\label{app:generalized-free-field}
+
+The proposition
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/ChallengeSpec.lean}{\texttt{YangMills.JointExistence}}
+ties Wilson expectations to a phase average and asks for a relativistic
+theory in one selected phase.
+We give a Wilson family in which every lattice observable is constant as a
+function of the links. Its selected phase contains a generalized free field
+with precisely the required logarithmic two-point asymptotic.\footnote{See
+the \href{https://github.com/hairer/humanise-yang-mills/pull/339}{formal
+proof} and the \href{https://github.com/hairer/humanise-yang-mills/pull/380}{earlier
+exposition of the construction}.}
+
+\section{The joint existence statement}
+\label{app:joint-statement}
+
+Fix a closed matrix group \(G\subset U(n_G)\) whose real Lie algebra
+\(\gLie\) is simple and nonabelian, and write \(d_{\gLie}=\dim_\RR\gLie\)
+as in Section~\ref{ch01:gauge}.
+A \emph{regular Wilson family} consists of strictly increasing sequences of
+positive integers \(D_N,R_p\), real bare couplings \(\beta_{N,p}\), a set
+\(\mathcal T\) of insertion labels and complex insertions \(I_{N,p}(v,y;U)\).
+Here \(v\in\mathcal T\), \(y\in\Lambda_{R_pD_N}\),  and \(U\) has the Wilson
+probability law \eqref{ch01:wilson-law} with normalized Haar measure and \(a_N=D_N^{-1}\).
+For each \(v\), the insertions are continuous in \(U\), gauge invariant,
+and local on \(y+\Sigma_v\) for one finite stencil
+\(\Sigma_v\subset\ZZ^4\) at every \(N,p,y\)
+(Definition~\ref{ch01:locality}). There exists a number \(\sigma>0\) such that
+\[
+ \lim_{N\to\infty}\sup_p
+ \left|\frac{\beta_{N,p}}{\log(1/a_N)}-\sigma\right|=0 .
+\]
+The choice of \(\sigma\) is part of the family. The divisibility conditions
+of Definition~\ref{ch01:scales} and the value \(\kappa_G\) of
+\eqref{ch01:slope} are additional features of the construction in the book.
+
+A hierarchy over this family has a complex vector space \(F\) of field
+labels, finite-dimensional complex normed spaces \(F_d\) for \(d\ge0\),
+and linear injections \(\iota_d:F_d\to F\) whose images cover \(F\).
+An element \(A=(d,A')\) of \(\mathbb F=\bigsqcup_{d\ge0}F_d\) records
+both its degree \(d\) and its field \(A'\in F_d\). Put
+\(\deg A=d\) and \(\iota A=\iota_d A'\). There is a surjection
+\(\pi:\mathcal T\to\mathbb F\). Keeping the degree in this pair matters,
+even if two pairs have the same image in \(F\). The statement specifies
+the maps \(\iota_d\) individually. Inclusions \(\iota_{d,e}\) between
+degrees are part of the stronger construction of Section~\ref{ch13:calculus}.
+
+\begin{theorem}[Joint existence]\label{app:joint-existence}
+For every such \(G\) there exists one regular Wilson family with the
+following property. For every strictly increasing \(p_{\rm seq}:\NN\to\NN\)
+there exist a strictly increasing \(q_{\rm seq}:\NN\to\NN\) and a hierarchy
+over that family with the following properties. Its phase average is the
+ordered Wilson limit, its selected phase has a Wightman reconstruction,
+its correlations satisfy common operator-product bounds, and a field of
+degree four satisfies the trace test, in the precise senses of
+requirements~1--4 below. The same \(P=p_{\rm seq}\circ q_{\rm seq}\) and
+hierarchy work for every arity, list of insertions and test function.
+\end{theorem}
+
+\paragraph{1. Wilson limits and phases.}
+There are a compact metric space \(\Xi\), a Borel probability measure
+\(\nu\) of full support, and a selected point \(\xi_*\in\Xi\).
+For every \(n\ge0\) and \(\boldsymbol A\in\mathbb F^n\), the functions
+of positions \(S_n(\boldsymbol A;x)\) (undecomposed) and
+\(S_n^\xi(\boldsymbol A;x)\) (in phase \(\xi\)) are smooth
+on \(\Conf_n\) and invariant under simultaneous permutations of the
+fields and positions. At each such \(x\), the phase correlation is
+continuous in \(\xi\) and
+\[
+ S_n(\boldsymbol A;x)=\int_\Xi S_n^\xi(\boldsymbol A;x)\,d\nu(\xi).
+\]
+For every \(v=(v_1,\ldots,v_n)\in\mathcal T^n\) and
+\(f\in C_c^\infty(\Conf_n)\) there are numbers \(C_p^{\rm UV}(v;f)\)
+such that, with \(\pi v=(\pi v_1,\ldots,\pi v_n)\),
+\begin{align*}
+ C^{\rm lat}_{N,p}(v;f)&\longrightarrow C_p^{\rm UV}(v;f)
+       &&(N\to\infty,\ p\text{ fixed and admissible for }f),\\
+ C^{\rm UV}_{P(k)}(v;f)&\longrightarrow
+       \int_{\Conf_n} f(x)S_n(\pi v;x)\,dx &&(k\to\infty).
+\end{align*}
+These are exactly the Wilson sums \eqref{ch01:lattice-smear} and the
+ordered limits of Definition~\ref{ch01:ordered-limit}. Admissibility
+holds eventually along \(P\). The formal correlations take values also
+on diagonals, where these conditions leave their values arbitrary. The
+requirements on \(S_n\) and on unselected phases permit nonlinear
+dependence on the field labels.
+
+\paragraph{2. Relativistic fields in the selected phase.}
+There are a complex Hilbert space \(\mathcal H_{\xi_*}\), a unit vacuum
+\(\Omega_{\xi_*}\), and complex-linear operators
+\(\Phi_{\xi_*}(\ell,f):\mathcal D_{\xi_*}\to\mathcal D_{\xi_*}\),
+bilinear in \((\ell,f)\in F\times\mathscr S(\RR^4;\CC)\).
+The common domain is dense and is the span of all finite field words
+applied to the vacuum, including the empty word. For fixed \(\ell\) and
+\(\psi\in\mathcal D_{\xi_*}\), the map \(f\mapsto\Phi_{\xi_*}(\ell,f)\psi\)
+is continuous in Hilbert norm. An antilinear label adjoint satisfies
+\[
+ \langle\Phi_{\xi_*}(\ell,f)\psi,\eta\rangle
+ =\langle\psi,\Phi_{\xi_*}(\ell^*,\overline f)\eta\rangle
+ \qquad(\psi,\eta\in\mathcal D_{\xi_*}).
+\]
+The proper orthochronous Poincar\'e group acts by a strongly continuous
+unitary representation preserving the domain and fixing the vacuum. For
+\(\gamma:x\mapsto\Lambda x+z\), conjugation takes \(\Phi_{\xi_*}(\ell,f)\)
+to \(\Phi_{\xi_*}(\rho(\gamma)\ell,f\circ\gamma^{-1})\), with \(\rho\)
+a representation by complex-linear bijections of \(F\). Translations have
+a projection-valued spectral measure supported in \(\overline V_+\), with
+the Fourier convention of Section~\ref{ch17:spectrum}, and their fixed
+subspace is \(\CC\Omega_{\xi_*}\). Fields whose tests have spacelike
+separated supports commute on the domain. Every nonzero \(\ell\) acts
+nontrivially for some test, and some \(\Phi_{\xi_*}(\iota A,f)\) is nonzero.
+
+For every list \(\boldsymbol A\) and fixed spatial positions
+\((\boldsymbol x_i)_i\), a function \(\mathsf F_n^{\xi_*}\) is holomorphic
+in the complex times \(z_i\) on \(\operatorname{Im}z_1<\cdots<
+\operatorname{Im}z_n\). At \(z_i=it_i\), \(t_1<\cdots<t_n\), it equals
+\(S_n^{\xi_*}(\boldsymbol A;(\boldsymbol x_i,t_i)_i)\). For every
+\(h_1<\cdots<h_n\) and \(f_i\in\mathscr S(\RR^4;\CC)\), its boundary
+value is
+\begin{equation}
+ \lim_{\delta\downarrow0}\int
+ \mathsf F_n^{\xi_*}\bigl(\boldsymbol A;(t_i+i\delta h_i)_i,
+                                   (\boldsymbol x_i)_i\bigr)
+       \prod_i f_i(x_i)\,dx
+ =\big\langle\Omega_{\xi_*},\,
+   \prod_{i=1}^n\Phi_{\xi_*}(\iota A_i,f_i)\Omega_{\xi_*}\big\rangle ,
+\label{app:boundary}
+\end{equation}
+where \(x_i=(\boldsymbol x_i,t_i)\) and the operators are ordered from
+left to right. The formal integral is assigned value zero for a
+nonintegrable integrand. In the example below it is absolutely convergent
+at every positive height.
+
+\paragraph{3. Operator products.}
+For every \(j\ge0\) choose a finite index set and fields \(O_{j,a}\in F_j\)
+indexed by it. For every finite cluster word \(w=(A_i,x_i)_{i\in I}\)
+and center \(o\), choose coefficients \(c_{j,a}(w;o)\), common to all
+truncations, spectators and phases. The fields \(O_{j,a}\) may be linearly
+dependent. Write \(w_0=\sum_{i\in I}\deg A_i\). The cluster geometry is
+\[
+ |x_i-o|\le Mr,\qquad |x_i-x_{i'}|\ge\eta r\quad(i\ne i').
+\]
+For every fixed cluster field list, \(M\ge0\), \(\eta,\epsilon>0\) and
+\(j,a\), there is \(r_0>0\) such that, for \(0<r<r_0\), uniformly in all
+such \(x,o\),
+\begin{equation}
+ |c_{j,a}(w;o)|\le r^{j-w_0-\epsilon}.
+ \label{app:ope-coeff}
+\end{equation}
+Let \(v=(B_l,y_l)_{l\in J}\) be a finite spectator word with
+\(|y_l-o|\ge c\) and \(|y_l-y_{l'}|\ge c\) for \(l\ne l'\).
+For every fixed pair of field lists, \(M\ge0\), \(\eta,c,\epsilon>0\)
+and integer \(D\ge0\), there is \(r_0>0\) such that
+\begin{equation}
+ \left|S^\zeta(wv)-\sum_{j=0}^D\sum_a c_{j,a}(w;o)\,
+                   S^\zeta\bigl(O_{j,a}(o)v\bigr)\right|
+ \le r^{D+1-w_0-\epsilon}
+ \label{app:ope-rem}
+\end{equation}
+for \(0<r<r_0\), uniformly in all these positions and for every phase
+and the undecomposed correlation (\(S^{\rm mix}=S\)). Here \(O_{j,a}(o)\)
+carries the pair \((j,O_{j,a})\); juxtaposition concatenates the words.
+Both slot sets may be empty. Chapter~\ref{ch18:products} constructs
+particular bases and coefficients; the requirement here is the existence
+of finite families satisfying these two estimates.
+
+\paragraph{4. The degree-four test.}
+There is a field \(\Theta\in F_4\) with vanishing smeared vacuum one-point
+function for every Schwartz test. Give each occurrence of \(\Theta\) the
+pair \((4,\Theta)\) and set
+\[
+ G_\Theta(r)=S_2^{\xi_*}
+  \bigl(\Theta,\Theta;-\tfrac r2 e_4,\tfrac r2 e_4\bigr),\qquad r>0 .
+\]
+These are the positions in the formal test. For a translation-invariant,
+permutation-symmetric two-point function they give the convention
+\((re_4,0)\) of Section~\ref{ch17:spectrum}. The requirements are
+\begin{equation}
+ \lim_{r\downarrow0}r^8\log^2(1/r)G_\Theta(r)
+       =\mathcal A_G=\frac{3d_{\gLie}}{\pi^4}>0
+ \label{app:trace-test}
+\end{equation}
+and the following exclusion. For every finite complex linear combination
+\(W\) of finite products of kernels
+\[
+ K_{m,k,h}(r)=\int_{\RR^3}e^{-r\omega_m(\boldsymbol p)}
+ \frac{\omega_m(\boldsymbol p)^k h(\boldsymbol p)}{2\omega_m(\boldsymbol p)}
+ \,d^3\boldsymbol p,\qquad
+ \omega_m(\boldsymbol p)=\sqrt{m^2+|\boldsymbol p|^2},
+\]
+and every \(\delta>0\), some \(r\in(0,\delta)\) satisfies
+\(G_\Theta(r)\ne W(r)\). Here \(m\ge0\), \(k\in\NN_0\), and
+\(h:\RR^3\to\RR\) is continuous and positively homogeneous of any
+integer degree \(\ell\ge0\). Empty products equal one. The polynomial
+numerators in Section~\ref{ch17:exclusion} are finite sums of such
+homogeneous numerators. The stress tensor and the Ward
+identities that identify its trace in Chapter~\ref{ch17:trace} are
+additional information.
+
+\section{A realization by a generalized free scalar}
+\label{app:free-realization}
+
+\begin{proposition}\label{app:gaussian-example}
+Theorem~\ref{app:joint-existence} is satisfied by a family in which
+every \(I_{N,p}(v,y;U)\) is independent of \(U\). The fields in the
+selected phase are the Wick polynomials in the derivatives of one
+generalized free scalar \(\phi\), and \(\Theta\) is a multiple of \(\phi\).
+\end{proposition}
+
+\begin{proof}
+\emph{The scalar field.}
+Write \(p=(\boldsymbol p,E)\) and \(p^2=E^2-|\boldsymbol p|^2\).
+Take for the two-point spectral measure of \(\phi\)
+\begin{equation}
+ d\rho_\phi(p)=\frac{(p^2)^2}{\log^2(e+p^2)}\,d^3\boldsymbol p\,dE
+       \quad(p\in\overline V_+),
+ \qquad
+ W_2^\phi(x,y)=\int e^{ip\cdot(y-x)}\,d\rho_\phi(p),
+ \label{app:scalar-spectrum}
+\end{equation}
+with zero measure off the cone. The Fourier integral is distributional,
+with the ordinary coordinate
+pairing and no \(2\pi\) factor. On writing \(s=p^2\) and
+\(dE=ds/(2\sqrt{s+|\boldsymbol p|^2})\) at fixed \(\boldsymbol p\),
+one reads off the K\"all\'en--Lehmann measure
+\(s^2\log^{-2}(e+s)\,ds\), \(s\ge0\). The positive measure
+\(\rho_\phi\) has polynomial growth. The generalized free field on
+symmetric Fock space over \(L^2(\rho_\phi)\) has the vacuum moments
+given by Wick pairings. Each mass-shell commutator vanishes at spacelike
+separation, hence so does their superposition. This is the usual local
+Fock construction of a generalized free field and its Wick products
+\cite[Sections~2--2.1]{DuetschRehren2003}.
+
+For a multi-index \(\alpha\), the field with Euclidean label
+\(\partial^\alpha\phi\) acts in the relativistic theory as
+\(i^{\alpha_4}\partial^\alpha\phi\): each Euclidean time derivative
+differentiates the continued field at \(z=it\).
+Give this label degree \(4+|\alpha|\). Let \(F_d\) be spanned by Wick
+monomials of total degree at most \(d\), including the identity of
+degree zero, and \(F=\bigcup_d F_d\), with \(\iota_d\) the inclusions.
+These spaces are finite dimensional at each \(d\). A nonzero linear
+combination of Wick monomials has, in its highest particle sector on
+the vacuum, a nonzero symmetric polynomial in the individual momenta:
+distinct multisets of derivative multi-indices give distinct symmetrized
+monomials. The density in \eqref{app:scalar-spectrum} is positive on the
+interior of the cone, so smearing with a test whose Fourier transform
+is everywhere positive gives a nonzero vector. This proves faithfulness;
+the identity acts nontrivially as well.
+
+Use the span of field words on the vacuum as the common domain in its
+Hilbert closure. The scalar and its Wick derivatives transform under
+the induced tensor actions of the Poincar\'e group. On the Euclidean labels
+the adjoint takes \(\partial^\alpha\phi\) to
+\((-1)^{\alpha_4}\partial^\alpha\phi\), as in
+Section~\ref{ch16:covariance-section}, and extends antilinearly to Wick
+polynomials.
+Their Wick products are local on this domain. The momentum in a particle
+sector is the sum of its one-particle momenta. Each has positive energy
+almost everywhere, so the translation-invariant subspace is precisely
+the vacuum line.
+
+\emph{Continuation and operator products.}
+The Euclidean two-point function at \(x\ne0\) is
+\[
+ C(x)=\int e^{-|x|E}\,d\rho_\phi(p).
+\]
+Indeed the Euclidean continuation on each mass shell is rotation
+invariant and has this value on the time axis. At distinct points the
+selected correlations are sums of Wick pairings between different
+insertions, with a derivative of \(C\) on each contracted pair.
+For complex times each pair \(i<j\) carries a momentum \(p_{ij}\)
+in the forward cone and a damping factor
+\(\exp[-(\operatorname{Im}z_j-\operatorname{Im}z_i)E_{ij}]\).
+These factors give holomorphy on the ordered tube. At the boundary
+the product of Schwartz tests gives rapid decay in the net momenta
+\(q_j\) entering the slots. Indeed
+\(\sum_j j(q_j)_4=\sum_{i<j}(j-i)E_{ij}\ge\sum_{i<j}E_{ij}\),
+where the sums count contractions with multiplicity. Thus the decay
+controls all line momenta and their derivative factors. Dominated
+convergence gives \eqref{app:boundary} with the Wightman Wick pairings.
+The same polynomial bound on smeared word norms gives the required
+Schwartz continuity on the word domain.
+
+The spectral bound \(d\rho_\phi(p)\le
+\mathbf 1_{\overline V_+}(p)(p^2)^2\,d^4p\) gives
+\(|\partial^\alpha C(x)|\le C_\alpha|x|^{-8-|\alpha|}\).
+Indeed each radial derivative inserts a power of \(E\); scaling the cone
+integral yields the bound, and differentiating a radial function gives
+the stated Cartesian estimate. To expand a cluster, first perform its
+internal Wick contractions, then Taylor expand the remaining normal
+product at \(o\). The output fields \(O_{j,a}\) are the Wick monomials
+of exact degree \(j\). If the input monomials have total degree \(w'\)
+and the uncontracted factors have total degree \(u\), the contractions
+cost \(O(r^{u-w'})\). Taylor terms of order \(j-u\) give coefficients
+of order \(O(r^{j-w'})\).
+
+For \(u\le D\), keeping Taylor orders through \(D-u\) leaves an error
+\(O(r^{D+1-w'})\) when paired with the spectators. All Taylor points
+lie inside the ball of radius \(Mr\) about \(o\); for \(Mr<c/2\), every
+contraction with a spectator and every derivative needed for the
+remainder is uniformly bounded. For \(u>D\), the whole term is already
+\(O(r^{u-w'})\). This proves the same remainder estimate in that case.
+Expansion in the fixed Wick bases handles any input list, since
+\(w'\le w_0\). Shrinking \(r_0\) absorbs each fixed constant into
+\(r^{-\epsilon}\). The coefficients just constructed therefore give
+\eqref{app:ope-coeff} and \eqref{app:ope-rem} in the selected phase,
+simultaneously for all truncations.
+
+\emph{The logarithmic two-point law.}
+Put \(L_r=\log(1/r)\) and scale \(p=k/r\) in \(C(re_4)\). Then
+\[
+ r^8 L_r^2 C(re_4)=
+ \int_{\overline V_+} e^{-k_4}(k^2)^2
+       \frac{L_r^2}{\log^2(e+k^2/r^2)}\,d^4k .
+\]
+For \(s=k^2>0\) the logarithmic ratio tends to \(1/4\). When \(s\ge r\)
+the ratio is at most one, and when \(0\le s<r<1\) the product with \(s^2\)
+is bounded by \(s\,rL_r^2\). These give an integrable majorant after
+multiplication by \(e^{-k_4}\). In spatial polar coordinates
+\(t=k_4\), \(v=|\boldsymbol k|/t\), the limit is
+\[
+ \tfrac14\,4\pi\int_0^\infty e^{-t}t^7\,dt
+                   \int_0^1 v^2(1-v^2)^2\,dv=384\pi .
+\]
+Thus \(\Theta=\lambda\phi\), with
+\(\lambda^2=d_{\gLie}/(128\pi^5)\) and \(\lambda>0\), is centered and
+satisfies \eqref{app:trace-test}.
+
+The same asymptotic excludes every profile in requirement~4. For a
+continuous homogeneous numerator of degree \(\ell\), spatial polar
+coordinates give exactly
+\[
+ K_{m,k,h}(r)=\tfrac12\left(\int_{S^2}h(\omega)\,d\omega\right)
+    \int_m^\infty e^{-rE} E^k(E^2-m^2)^{(\ell+1)/2}\,dE .
+\]
+The expansion at large \(E\) uses integer powers of \(E\). Termwise
+Laplace expansion to any fixed order, as in Section~\ref{ch17:exclusion},
+gives powers of \(r\) times nonnegative integer powers of \(\log r\).
+This remains true for finite sums and products, taking enough terms
+before multiplying. Such an expansion cannot have the positive finite
+limit \eqref{app:trace-test} after multiplication by \(r^8 L_r^2\).
+
+\emph{The Wilson family and the two phases.}
+Take \(\mathcal T=\mathbb F\) and \(\pi\) the identity. Let \(m(A)=1\)
+if \(A=(0,0)\), the zero vector in degree zero, and \(m(A)=0\) otherwise.
+Choose
+\[
+ R_p=p+1,\qquad D_N=N+2,\qquad \beta_{N,p}=\log D_N,\qquad
+ I_{N,p}(A,y;U)=m(A).
+\]
+The regularity conditions hold with empty stencils and \(\sigma=1\).
+For a list \(\boldsymbol A\) write \(M(\boldsymbol A)=\prod_i m(A_i)\),
+with empty product one. Every Wilson moment equals \(M(\boldsymbol A)\).
+At each admissible volume, \eqref{ch01:lattice-smear} is a Riemann sum
+with limit \(C_p^{\rm UV}(\boldsymbol A;f)=M(\boldsymbol A)\int f\).
+Consequently every prescribed volume sequence works with \(q_{\rm seq}\)
+the identity.
+
+Give \(\Xi=\{+,-\}\) the uniform measure, select \(\xi_*=+\), and let
+\(S^+\) be the Wick correlations above. Define, at separated positions,
+\[
+ S_n(\boldsymbol A;x)=M(\boldsymbol A),\qquad
+ S_n^-(\boldsymbol A;x)=2M(\boldsymbol A)-S_n^+(\boldsymbol A;x).
+\]
+Then \(S=(S^++S^-)/2\); all the required smoothness, permutation symmetry
+and phase continuity follow. To obtain common product coefficients add
+one field \(O_{0,*}=0\) in degree zero, with coefficient
+\(c_{0,*}(w;o)=\prod_{i\in I}m(A_i)\). Its coefficient bound follows
+from \(|c_{0,*}|\le1\). Multilinearity makes its contribution to \(S^+\)
+zero. In \(S\) every ordinary Wick basis field has \(m=0\), whereas
+\(m((0,O_{0,*}))=1\). The extra term therefore gives exactly
+\(M(\boldsymbol A)M(\boldsymbol B)\) for every spectator list and every
+\(D\ge0\). The remainder vanishes in \(S\); in \(S^-\) it is the negative
+of the remainder in \(S^+\). This verifies \eqref{app:ope-rem} for all
+states and completes the proof.
+\end{proof}
+
+For example, the degree-four field has zero lattice two-point function
+at every spacing and volume, while its selected-phase two-point function
+has the positive amplitude \(\mathcal A_G\). The joint existence statement
+permits this because only the phase average is tied to Wilson moments,
+and only \(\xi_*\) must carry a positive Hilbert-space reconstruction.
+The stronger construction in Theorem~\ref{ch19:conditional} ties the field
+spaces to prescribed lattice observables and reconstructs every phase.
+Its centered trace comes from the stress tensor normalized by the Ward
+identities. These identifications enter the formal theorem
+\texttt{YangMills.constructed}.
